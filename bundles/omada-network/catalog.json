@@ -2,6 +2,18 @@
   "stage": "experimental",
   "changelog": [
     {
+      "version": "1.2.5",
+      "date": "2026-12-30",
+      "en": [
+        "Clearer tool descriptions: the permission and error code texts of the specification are gone, no text is cut any more. The texts of the arguments are whole too: some were cut before a value or a rule that matters (selection of the entries to delete, for instance).",
+        "Operations deprecated by TP-Link say so, and name the tool to prefer when the bundle has one. No tool is added, removed or renamed."
+      ],
+      "fr": [
+        "Descriptions des outils plus claires : les textes de la spécification sur les permissions et les codes d'erreur sont retirés, plus aucun texte n'est coupé. Les textes des paramètres sont entiers aussi : certains s'arrêtaient avant une valeur ou une règle importante (choix des entrées à supprimer, par exemple).",
+        "Les opérations dépréciées par TP-Link le signalent, et citent l'outil à préférer quand le bundle en a un. Aucun outil ajouté, retiré ou renommé."
+      ]
+    },
+    {
       "version": "1.2.4",
       "date": "2026-12-25",
       "en": [

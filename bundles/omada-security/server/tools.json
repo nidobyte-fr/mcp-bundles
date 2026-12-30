@@ -4,7 +4,7 @@
   {
    "name": "delete_global_threat_list",
    "title": "Delete Global Threat List",
-   "description": "Delete Global Threat List. Delete archived threats in batches The interface requires one of the permissions: Global Threat Manager Modify The possible error code for the interface in the returned body is one of the following…",
+   "description": "Delete Global Threat List. Delete archived threats in batches.",
    "method": "POST",
    "version": "v1",
    "path": "/ips/threat",
@@ -48,7 +48,7 @@
   {
    "name": "operate_global_threats",
    "title": "Operate Global Threats",
-   "description": "Operate Global Threats. Perform operations on threats in batches The interface requires one of the permissions: Global Threat Manager Modify The possible error code for the interface in the returned body is one of the…",
+   "description": "Operate Global Threats. Perform operations on threats in batches.",
    "method": "POST",
    "version": "v1",
    "path": "/ips/threat/ops",
@@ -135,8 +135,8 @@
   },
   {
    "name": "del_blocked_country",
-   "title": "Delete blocked countries.",
-   "description": "Delete blocked countries.. Delete blocked countries. The interface requires one of the permissions: Global Threat Manager Modify The possible error code for the interface in the returned body is one of the following error…",
+   "title": "Delete blocked countries",
+   "description": "Delete blocked countries.",
    "method": "DELETE",
    "version": "v1",
    "path": "/security/blocked-country",
@@ -169,7 +169,7 @@
   {
    "name": "get_blocked_countries",
    "title": "Get Blocked Countries",
-   "description": "Get Blocked Countries. Get the list of blocked countries The interface requires one of the permissions: Global Threat Manager View Only",
+   "description": "Get Blocked Countries. Get the list of blocked countries.",
    "method": "POST",
    "version": "v1",
    "path": "/security/blocked-country",
@@ -194,7 +194,7 @@
   {
    "name": "add_blocked_country",
    "title": "Add Blocked Country",
-   "description": "Add Blocked Country. Add blocked countries to list The interface requires one of the permissions: Global Threat Manager Modify The possible error code for the interface in the returned body is one of the following error…",
+   "description": "Add Blocked Country. Add blocked countries to list.",
    "method": "POST",
    "version": "v1",
    "path": "/security/blocked-country/add",
@@ -227,7 +227,7 @@
   {
    "name": "get_global_threat_list",
    "title": "Get Global Threat List",
-   "description": "Get Global Threat List. Get the global view threat management list The interface requires one of the permissions: Global Threat Manager View Only",
+   "description": "Get Global Threat List. Get the global view threat management list.",
    "method": "GET",
    "version": "v1",
    "path": "/security/threat-management",
@@ -310,7 +310,7 @@
   {
    "name": "get_threat_count",
    "title": "Get Threat Count",
-   "description": "Get Threat Count. Get the global view of the number of threats by severity level The interface requires one of the permissions: Global Threat Manager View Only",
+   "description": "Get Threat Count. Get the global view of the number of threats by severity level.",
    "method": "GET",
    "version": "v1",
    "path": "/security/threat-management/severity",
@@ -341,7 +341,7 @@
   {
    "name": "get_global_top_threat_list",
    "title": "Get Global Top Threat List",
-   "description": "Get Global Top Threat List. Get the number of threats in the global view top5 The interface requires one of the permissions: Global Threat Manager View Only",
+   "description": "Get Global Top Threat List. Get the number of threats in the global view top5.",
    "method": "GET",
    "version": "v1",
    "path": "/security/threat-management/top",
@@ -372,7 +372,7 @@
   {
    "name": "get_global_threat_map",
    "title": "Get Global Threat Map",
-   "description": "Get Global Threat Map. Get the data for the initial page of the threat map The interface requires one of the permissions: Global Threat Manager View Only",
+   "description": "Get Global Threat Map. Get the data for the initial page of the threat map.",
    "method": "POST",
    "version": "v1",
    "path": "/security/threat-map",
@@ -415,7 +415,7 @@
   {
    "name": "get_global_category",
    "title": "Get Global Category",
-   "description": "Get Global Category. The number of threats to attack countries is displayed in categories The interface requires one of the permissions: Global Threat Manager View Only",
+   "description": "Get Global Category. The number of threats to attack countries is displayed in categories.",
    "method": "POST",
    "version": "v1",
    "path": "/security/threat-map/threat-count",
@@ -458,7 +458,7 @@
   {
    "name": "get_country_threats",
    "title": "Get Country Threats",
-   "description": "Get Country Threats. Get threats from individual countries The interface requires one of the permissions: Global Threat Manager View Only",
+   "description": "Get Country Threats. Get threats from individual countries.",
    "method": "POST",
    "version": "v1",
    "path": "/security/threat-map/threats",
@@ -523,7 +523,7 @@
   {
    "name": "get_eap_acl_list",
    "title": "Get EAP ACL list",
-   "description": "Get EAP ACL list. Get EAP ACL list. The interface requires one of the permissions: Site Settings Manager View Only Network Config Page View Only",
+   "description": "Get EAP ACL list.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/acls/eap-acls",
@@ -556,7 +556,7 @@
   {
    "name": "create_eap_acl",
    "title": "Create new EAP ACL",
-   "description": "Create new EAP ACL. Create new EAP ACL. The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify",
+   "description": "Create new EAP ACL.",
    "method": "POST",
    "version": "v1",
    "path": "/sites/{siteId}/acls/eap-acls",
@@ -572,9 +572,9 @@
        "type": "string"
       },
       "destinationIds": {
-       "description": "Source IDs, which depends on destinationType, for example: if destinationType is network, destinationIds should be LAN network ID. LAN Network can be created using 'Create LAN network' interface,…",
+       "description": "Source IDs, which depends on destinationType, for example: if destinationType is network, destinationIds should be LAN network ID. LAN Network can be created using 'Create LAN network' interface, and LAN Network ID can be obtained from 'Get LAN network list' interface.",
        "items": {
-        "description": "Source IDs, which depends on destinationType, for example: if destinationType is network, destinationIds should be LAN network ID. LAN Network can be created using 'Create LAN network' interface,…",
+        "description": "Source IDs, which depends on destinationType, for example: if destinationType is network, destinationIds should be LAN network ID. LAN Network can be created using 'Create LAN network' interface, and LAN Network ID can be obtained from 'Get LAN network list' interface.",
         "type": "string"
        },
        "type": "array"
@@ -599,9 +599,9 @@
        "type": "array"
       },
       "sourceIds": {
-       "description": "Source IDs, which depends on sourceType, for example: if sourceType is network, sourceIds should be LAN network ID. LAN Network can be created using 'Create LAN network' interface, and LAN Network…",
+       "description": "Source IDs, which depends on sourceType, for example: if sourceType is network, sourceIds should be LAN network ID. LAN Network can be created using 'Create LAN network' interface, and LAN Network ID can be obtained from 'Get LAN network list' interface.",
        "items": {
-        "description": "Source IDs, which depends on sourceType, for example: if sourceType is network, sourceIds should be LAN network ID. LAN Network can be created using 'Create LAN network' interface, and LAN Network…",
+        "description": "Source IDs, which depends on sourceType, for example: if sourceType is network, sourceIds should be LAN network ID. LAN Network can be created using 'Create LAN network' interface, and LAN Network ID can be obtained from 'Get LAN network list' interface.",
         "type": "string"
        },
        "type": "array"
@@ -636,7 +636,7 @@
   {
    "name": "modify_eap_acl",
    "title": "Modify an EAP ACL",
-   "description": "Modify an EAP ACL. Modify an EAP ACL. The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify",
+   "description": "Modify an EAP ACL.",
    "method": "PUT",
    "version": "v1",
    "path": "/sites/{siteId}/acls/eap-acls/{aclId}",
@@ -653,9 +653,9 @@
        "type": "string"
       },
       "destinationIds": {
-       "description": "Source IDs, which depends on destinationType, for example: if destinationType is network, destinationIds should be LAN network ID. LAN Network can be created using 'Create LAN network' interface,…",
+       "description": "Source IDs, which depends on destinationType, for example: if destinationType is network, destinationIds should be LAN network ID. LAN Network can be created using 'Create LAN network' interface, and LAN Network ID can be obtained from 'Get LAN network list' interface.",
        "items": {
-        "description": "Source IDs, which depends on destinationType, for example: if destinationType is network, destinationIds should be LAN network ID. LAN Network can be created using 'Create LAN network' interface,…",
+        "description": "Source IDs, which depends on destinationType, for example: if destinationType is network, destinationIds should be LAN network ID. LAN Network can be created using 'Create LAN network' interface, and LAN Network ID can be obtained from 'Get LAN network list' interface.",
         "type": "string"
        },
        "type": "array"
@@ -680,9 +680,9 @@
        "type": "array"
       },
       "sourceIds": {
-       "description": "Source IDs, which depends on sourceType, for example: if sourceType is network, sourceIds should be LAN network ID. LAN Network can be created using 'Create LAN network' interface, and LAN Network…",
+       "description": "Source IDs, which depends on sourceType, for example: if sourceType is network, sourceIds should be LAN network ID. LAN Network can be created using 'Create LAN network' interface, and LAN Network ID can be obtained from 'Get LAN network list' interface.",
        "items": {
-        "description": "Source IDs, which depends on sourceType, for example: if sourceType is network, sourceIds should be LAN network ID. LAN Network can be created using 'Create LAN network' interface, and LAN Network…",
+        "description": "Source IDs, which depends on sourceType, for example: if sourceType is network, sourceIds should be LAN network ID. LAN Network can be created using 'Create LAN network' interface, and LAN Network ID can be obtained from 'Get LAN network list' interface.",
         "type": "string"
        },
        "type": "array"
@@ -717,7 +717,7 @@
   {
    "name": "batch_delete_osg_custom_acls",
    "title": "batch Delete Osg Custom Acls",
-   "description": "batch Delete Osg Custom Acls. batch Delete Osg Custom Acls The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify Site Device Manager Modify",
+   "description": "batch Delete Osg Custom Acls.",
    "method": "POST",
    "version": "v1",
    "path": "/sites/{siteId}/acls/gateway-acls/batch-delete",
@@ -730,9 +730,9 @@
      "description": "Batch select IDS",
      "properties": {
       "ids": {
-       "description": "When selectType is set to all, the ids do not need to be passed and all entries are processed, when selectType is set to include, the id entries contained in the ids are processed, when selectType…",
+       "description": "When selectType is set to all, the ids do not need to be passed and all entries are processed, when selectType is set to include, the id entries contained in the ids are processed, when selectType is set to exclude, the id entries that are not contained in the ids are processed",
        "items": {
-        "description": "When selectType is set to all, the ids do not need to be passed and all entries are processed, when selectType is set to include, the id entries contained in the ids are processed, when selectType…",
+        "description": "When selectType is set to all, the ids do not need to be passed and all entries are processed, when selectType is set to include, the id entries contained in the ids are processed, when selectType is set to exclude, the id entries that are not contained in the ids are processed",
         "type": "string"
        },
        "type": "array"
@@ -760,7 +760,7 @@
   {
    "name": "batch_edit_osg_custom_acl_status",
    "title": "batch Edit Osg Custom Acls",
-   "description": "batch Edit Osg Custom Acls. batch Edit Osg Custom Acls The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify Site Device Manager Modify",
+   "description": "batch Edit Osg Custom Acls.",
    "method": "POST",
    "version": "v1",
    "path": "/sites/{siteId}/acls/gateway-acls/batch-edit",
@@ -772,9 +772,9 @@
     "schema": {
      "properties": {
       "ids": {
-       "description": "When selectType is set to all, the ids do not need to be passed and all entries are processed, when selectType is set to include, the id entries contained in the ids are processed, when selectType…",
+       "description": "When selectType is set to all, the ids do not need to be passed and all entries are processed, when selectType is set to include, the id entries contained in the ids are processed, when selectType is set to exclude, the id entries that are not contained in the ids are processed",
        "items": {
-        "description": "When selectType is set to all, the ids do not need to be passed and all entries are processed, when selectType is set to include, the id entries contained in the ids are processed, when selectType…",
+        "description": "When selectType is set to all, the ids do not need to be passed and all entries are processed, when selectType is set to include, the id entries contained in the ids are processed, when selectType is set to exclude, the id entries that are not contained in the ids are processed",
         "type": "string"
        },
        "type": "array"
@@ -814,7 +814,7 @@
   {
    "name": "modify_acl_index",
    "title": "Modify ACL Index",
-   "description": "Modify ACL Index. Modify ACL Index. The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify Site Device Manager Modify",
+   "description": "Modify ACL Index.",
    "method": "POST",
    "version": "v1",
    "path": "/sites/{siteId}/acls/modifyIndex",
@@ -855,7 +855,7 @@
   {
    "name": "get_osg_acl_list",
    "title": "Get gateway ACL list",
-   "description": "Get gateway ACL list. Get gateway ACL list. The interface requires one of the permissions: Site Settings Manager View Only Network Config Page View Only Site Device Manager View Only",
+   "description": "Get gateway ACL list.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/acls/osg-acls",
@@ -888,7 +888,7 @@
   {
    "name": "create_osg_acl",
    "title": "Create new gateway ACL",
-   "description": "Create new gateway ACL. Create new gateway ACL. The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify Site Device Manager Modify",
+   "description": "Create new gateway ACL.",
    "method": "POST",
    "version": "v1",
    "path": "/sites/{siteId}/acls/osg-acls",
@@ -904,15 +904,15 @@
        "type": "string"
       },
       "destinationIds": {
-       "description": "Source IDs, which depends on destinationType, for example: if destinationType is network, destinationIds should be LAN network ID. LAN Network can be created using 'Create LAN network' interface,…",
+       "description": "Source IDs, which depends on destinationType, for example: if destinationType is network, destinationIds should be LAN network ID. LAN Network can be created using 'Create LAN network' interface, and LAN Network ID can be obtained from 'Get LAN network list' interface.",
        "items": {
-        "description": "Source IDs, which depends on destinationType, for example: if destinationType is network, destinationIds should be LAN network ID. LAN Network can be created using 'Create LAN network' interface,…",
+        "description": "Source IDs, which depends on destinationType, for example: if destinationType is network, destinationIds should be LAN network ID. LAN Network can be created using 'Create LAN network' interface, and LAN Network ID can be obtained from 'Get LAN network list' interface.",
         "type": "string"
        },
        "type": "array"
       },
       "destinationType": {
-       "description": "DestinationType should be a value as follows: 0: network; 1: IP Group; 2: IP-Port Group; 6: IPv6 Group; 7: IPv6-Port Group;10: Domain Group; 11: !Network; 12: !IP Group；13: !IP-Port Group；14: !IPv6…",
+       "description": "DestinationType should be a value as follows: 0: network; 1: IP Group; 2: IP-Port Group; 6: IPv6 Group; 7: IPv6-Port Group;10: Domain Group; 11: !Network; 12: !IP Group；13: !IP-Port Group；14: !IPv6 Group；15: !IPv6-port Group",
        "format": "int32",
        "type": "integer"
       },
@@ -961,15 +961,15 @@
        "type": "array"
       },
       "sourceIds": {
-       "description": "Source IDs, which depends on sourceType, for example: if sourceType is network, sourceIds should be LAN network ID. LAN Network can be created using 'Create LAN network' interface, and LAN Network…",
+       "description": "Source IDs, which depends on sourceType, for example: if sourceType is network, sourceIds should be LAN network ID. LAN Network can be created using 'Create LAN network' interface, and LAN Network ID can be obtained from 'Get LAN network list' interface.",
        "items": {
-        "description": "Source IDs, which depends on sourceType, for example: if sourceType is network, sourceIds should be LAN network ID. LAN Network can be created using 'Create LAN network' interface, and LAN Network…",
+        "description": "Source IDs, which depends on sourceType, for example: if sourceType is network, sourceIds should be LAN network ID. LAN Network can be created using 'Create LAN network' interface, and LAN Network ID can be obtained from 'Get LAN network list' interface.",
         "type": "string"
        },
        "type": "array"
       },
       "sourceType": {
-       "description": "SourceType should be a value as follows: 0: network; 1: IP Group; 2: IP-Port Group; 4: SSID; 6: IPv6 Group; 7: IPv6-Port Group; 8: Country; 9: Country Group; 11: !Network; 12: !IP Group; 13:…",
+       "description": "SourceType should be a value as follows: 0: network; 1: IP Group; 2: IP-Port Group; 4: SSID; 6: IPv6 Group; 7: IPv6-Port Group; 8: Country; 9: Country Group; 11: !Network; 12: !IP Group; 13: !IP-Port Group; 14: !IPv6 Group; 15: !IPv6-port Group",
        "format": "int32",
        "type": "integer"
       },
@@ -1036,7 +1036,7 @@
   {
    "name": "clear_osg_acl_hit_counts",
    "title": "Clear gateway ACL hit counts",
-   "description": "Clear gateway ACL hit counts. Clear gateway ACL hit counts The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify Site Device Manager Modify",
+   "description": "Clear gateway ACL hit counts.",
    "method": "POST",
    "version": "v1",
    "path": "/sites/{siteId}/acls/osg-acls/hit-counts",
@@ -1052,7 +1052,7 @@
   {
    "name": "modify_osg_acl",
    "title": "Modify a gateway ACL",
-   "description": "Modify a gateway ACL. Modify a gateway ACL. The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify Site Device Manager Modify",
+   "description": "Modify a gateway ACL.",
    "method": "PUT",
    "version": "v1",
    "path": "/sites/{siteId}/acls/osg-acls/{aclId}",
@@ -1069,15 +1069,15 @@
        "type": "string"
       },
       "destinationIds": {
-       "description": "Source IDs, which depends on destinationType, for example: if destinationType is network, destinationIds should be LAN network ID. LAN Network can be created using 'Create LAN network' interface,…",
+       "description": "Source IDs, which depends on destinationType, for example: if destinationType is network, destinationIds should be LAN network ID. LAN Network can be created using 'Create LAN network' interface, and LAN Network ID can be obtained from 'Get LAN network list' interface.",
        "items": {
-        "description": "Source IDs, which depends on destinationType, for example: if destinationType is network, destinationIds should be LAN network ID. LAN Network can be created using 'Create LAN network' interface,…",
+        "description": "Source IDs, which depends on destinationType, for example: if destinationType is network, destinationIds should be LAN network ID. LAN Network can be created using 'Create LAN network' interface, and LAN Network ID can be obtained from 'Get LAN network list' interface.",
         "type": "string"
        },
        "type": "array"
       },
       "destinationType": {
-       "description": "DestinationType should be a value as follows: 0: network; 1: IP Group; 2: IP-Port Group; 6: IPv6 Group; 7: IPv6-Port Group;10: Domain Group; 11: !Network; 12: !IP Group；13: !IP-Port Group；14: !IPv6…",
+       "description": "DestinationType should be a value as follows: 0: network; 1: IP Group; 2: IP-Port Group; 6: IPv6 Group; 7: IPv6-Port Group;10: Domain Group; 11: !Network; 12: !IP Group；13: !IP-Port Group；14: !IPv6 Group；15: !IPv6-port Group",
        "format": "int32",
        "type": "integer"
       },
@@ -1126,15 +1126,15 @@
        "type": "array"
       },
       "sourceIds": {
-       "description": "Source IDs, which depends on sourceType, for example: if sourceType is network, sourceIds should be LAN network ID. LAN Network can be created using 'Create LAN network' interface, and LAN Network…",
+       "description": "Source IDs, which depends on sourceType, for example: if sourceType is network, sourceIds should be LAN network ID. LAN Network can be created using 'Create LAN network' interface, and LAN Network ID can be obtained from 'Get LAN network list' interface.",
        "items": {
-        "description": "Source IDs, which depends on sourceType, for example: if sourceType is network, sourceIds should be LAN network ID. LAN Network can be created using 'Create LAN network' interface, and LAN Network…",
+        "description": "Source IDs, which depends on sourceType, for example: if sourceType is network, sourceIds should be LAN network ID. LAN Network can be created using 'Create LAN network' interface, and LAN Network ID can be obtained from 'Get LAN network list' interface.",
         "type": "string"
        },
        "type": "array"
       },
       "sourceType": {
-       "description": "SourceType should be a value as follows: 0: network; 1: IP Group; 2: IP-Port Group; 4: SSID; 6: IPv6 Group; 7: IPv6-Port Group; 8: Country; 9: Country Group; 11: !Network; 12: !IP Group; 13:…",
+       "description": "SourceType should be a value as follows: 0: network; 1: IP Group; 2: IP-Port Group; 4: SSID; 6: IPv6 Group; 7: IPv6-Port Group; 8: Country; 9: Country Group; 11: !Network; 12: !IP Group; 13: !IP-Port Group; 14: !IPv6 Group; 15: !IPv6-port Group",
        "format": "int32",
        "type": "integer"
       },
@@ -1201,7 +1201,7 @@
   {
    "name": "get_acl_config_type_setting",
    "title": "Get gateway ACL config mode",
-   "description": "Get gateway ACL config mode. Get gateway ACL config mode The interface requires one of the permissions: Site Settings Manager View Only Network Config Page View Only Site Device Manager View Only",
+   "description": "Get gateway ACL config mode.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/acls/osg-config-mode",
@@ -1217,7 +1217,7 @@
   {
    "name": "modify_acl_config_type_setting",
    "title": "Modify gateway ACL config mode",
-   "description": "Modify gateway ACL config mode. Modify gateway ACL config mode The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify Site Device Manager Modify The possible error code for the…",
+   "description": "Modify gateway ACL config mode. Omada Pro controllers only.",
    "method": "PUT",
    "version": "v1",
    "path": "/sites/{siteId}/acls/osg-config-mode",
@@ -1248,7 +1248,7 @@
   {
    "name": "get_osg_custom_acl_list",
    "title": "Get osg custom ACL",
-   "description": "Get osg custom ACL. Get osg custom ACL. The interface requires one of the permissions: Site Settings Manager View Only Network Config Page View Only Site Device Manager View Only The possible error code for the…",
+   "description": "Get osg custom ACL. Omada Pro controllers only.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/acls/osg-custom-acls",
@@ -1281,7 +1281,7 @@
   {
    "name": "update_osg_custom_acls",
    "title": "Update osg custom ACLs",
-   "description": "Update osg custom ACLs. Update osg custom ACLs. The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify Site Device Manager Modify The possible error code for the interface in…",
+   "description": "Update osg custom ACLs. Omada Pro controllers only.",
    "method": "PATCH",
    "version": "v1",
    "path": "/sites/{siteId}/acls/osg-custom-acls",
@@ -1471,7 +1471,7 @@
   {
    "name": "clear_osg_hit_counts",
    "title": "Clear gateway custom ACL hit counts",
-   "description": "Clear gateway custom ACL hit counts. Clear gateway custom ACL hit counts The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify Site Device Manager Modify",
+   "description": "Clear gateway custom ACL hit counts.",
    "method": "POST",
    "version": "v1",
    "path": "/sites/{siteId}/acls/osg-custom-acls/hit-counts",
@@ -1487,7 +1487,7 @@
   {
    "name": "modify_osg_custom_acl_index",
    "title": "Modify gateway custom ACL index",
-   "description": "Modify gateway custom ACL index. Modify gateway custom ACL index The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify Site Device Manager Modify",
+   "description": "Modify gateway custom ACL index.",
    "method": "POST",
    "version": "v1",
    "path": "/sites/{siteId}/acls/osg-custom-acls/modifyIndex",
@@ -1528,7 +1528,7 @@
   {
    "name": "get_osw_acl_list",
    "title": "Get switch ACL list",
-   "description": "Get switch ACL list. Get switch ACL list. The interface requires one of the permissions: Site Settings Manager View Only Network Config Page View Only",
+   "description": "Get switch ACL list.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/acls/osw-acls",
@@ -1561,7 +1561,7 @@
   {
    "name": "create_osw_acl",
    "title": "Create new switch ACL",
-   "description": "Create new switch ACL. Create new switch ACL. The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify",
+   "description": "Create new switch ACL.",
    "method": "POST",
    "version": "v1",
    "path": "/sites/{siteId}/acls/osw-acls",
@@ -1695,9 +1695,9 @@
        "type": "string"
       },
       "destinationIds": {
-       "description": "Source IDs, which depends on destinationType, for example: if destinationType is network, destinationIds should be LAN network ID. LAN Network can be created using 'Create LAN network' interface,…",
+       "description": "Source IDs, which depends on destinationType, for example: if destinationType is network, destinationIds should be LAN network ID. LAN Network can be created using 'Create LAN network' interface, and LAN Network ID can be obtained from 'Get LAN network list' interface.",
        "items": {
-        "description": "Source IDs, which depends on destinationType, for example: if destinationType is network, destinationIds should be LAN network ID. LAN Network can be created using 'Create LAN network' interface,…",
+        "description": "Source IDs, which depends on destinationType, for example: if destinationType is network, destinationIds should be LAN network ID. LAN Network can be created using 'Create LAN network' interface, and LAN Network ID can be obtained from 'Get LAN network list' interface.",
         "type": "string"
        },
        "type": "array"
@@ -1743,9 +1743,9 @@
        "type": "array"
       },
       "sourceIds": {
-       "description": "Source IDs, which depends on sourceType, for example: if sourceType is network, sourceIds should be LAN network ID. LAN Network can be created using 'Create LAN network' interface, and LAN Network…",
+       "description": "Source IDs, which depends on sourceType, for example: if sourceType is network, sourceIds should be LAN network ID. LAN Network can be created using 'Create LAN network' interface, and LAN Network ID can be obtained from 'Get LAN network list' interface.",
        "items": {
-        "description": "Source IDs, which depends on sourceType, for example: if sourceType is network, sourceIds should be LAN network ID. LAN Network can be created using 'Create LAN network' interface, and LAN Network…",
+        "description": "Source IDs, which depends on sourceType, for example: if sourceType is network, sourceIds should be LAN network ID. LAN Network can be created using 'Create LAN network' interface, and LAN Network ID can be obtained from 'Get LAN network list' interface.",
         "type": "string"
        },
        "type": "array"
@@ -1786,7 +1786,7 @@
   {
    "name": "modify_osw_acl",
    "title": "Modify a switch ACL",
-   "description": "Modify a switch ACL. Modify a switch ACL. The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify",
+   "description": "Modify a switch ACL.",
    "method": "PUT",
    "version": "v1",
    "path": "/sites/{siteId}/acls/osw-acls/{aclId}",
@@ -1921,9 +1921,9 @@
        "type": "string"
       },
       "destinationIds": {
-       "description": "Source IDs, which depends on destinationType, for example: if destinationType is network, destinationIds should be LAN network ID. LAN Network can be created using 'Create LAN network' interface,…",
+       "description": "Source IDs, which depends on destinationType, for example: if destinationType is network, destinationIds should be LAN network ID. LAN Network can be created using 'Create LAN network' interface, and LAN Network ID can be obtained from 'Get LAN network list' interface.",
        "items": {
-        "description": "Source IDs, which depends on destinationType, for example: if destinationType is network, destinationIds should be LAN network ID. LAN Network can be created using 'Create LAN network' interface,…",
+        "description": "Source IDs, which depends on destinationType, for example: if destinationType is network, destinationIds should be LAN network ID. LAN Network can be created using 'Create LAN network' interface, and LAN Network ID can be obtained from 'Get LAN network list' interface.",
         "type": "string"
        },
        "type": "array"
@@ -1969,9 +1969,9 @@
        "type": "array"
       },
       "sourceIds": {
-       "description": "Source IDs, which depends on sourceType, for example: if sourceType is network, sourceIds should be LAN network ID. LAN Network can be created using 'Create LAN network' interface, and LAN Network…",
+       "description": "Source IDs, which depends on sourceType, for example: if sourceType is network, sourceIds should be LAN network ID. LAN Network can be created using 'Create LAN network' interface, and LAN Network ID can be obtained from 'Get LAN network list' interface.",
        "items": {
-        "description": "Source IDs, which depends on sourceType, for example: if sourceType is network, sourceIds should be LAN network ID. LAN Network can be created using 'Create LAN network' interface, and LAN Network…",
+        "description": "Source IDs, which depends on sourceType, for example: if sourceType is network, sourceIds should be LAN network ID. LAN Network can be created using 'Create LAN network' interface, and LAN Network ID can be obtained from 'Get LAN network list' interface.",
         "type": "string"
        },
        "type": "array"
@@ -2012,7 +2012,7 @@
   {
    "name": "delete_acl",
    "title": "Delete ACL",
-   "description": "Delete ACL. Delete ACL. The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify Site Device Manager Modify",
+   "description": "Delete ACL.",
    "method": "DELETE",
    "version": "v1",
    "path": "/sites/{siteId}/acls/{aclId}",
@@ -2029,7 +2029,7 @@
   {
    "name": "get_applications",
    "title": "Get application list",
-   "description": "Get application list. Get application list. The interface requires one of the permissions: Site Settings Manager View Only Network Config Page View Only Site Device Manager View Only The possible error code for the…",
+   "description": "Get application list.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/applicationControl/applications",
@@ -2077,7 +2077,7 @@
   {
    "name": "get_families",
    "title": "Get family list",
-   "description": "Get family list. Get family list. The interface requires one of the permissions: Site Settings Manager View Only Network Config Page View Only Site Device Manager View Only Site Statics Manager View Only Site…",
+   "description": "Get family list.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/applicationControl/families",
@@ -2093,7 +2093,7 @@
   {
    "name": "get_filters",
    "title": "Get filter list",
-   "description": "Get filter list. Get filter list. The interface requires one of the permissions: Site Settings Manager View Only Network Config Page View Only Site Device Manager View Only The possible error code for the interface…",
+   "description": "Get filter list.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/applicationControl/filters",
@@ -2133,7 +2133,7 @@
   {
    "name": "add_filter",
    "title": "Create new filter",
-   "description": "Create new filter. Create new filter. The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify Site Device Manager Modify The possible error code for the interface in the…",
+   "description": "Create new filter.",
    "method": "POST",
    "version": "v1",
    "path": "/sites/{siteId}/applicationControl/filters",
@@ -2178,7 +2178,7 @@
   {
    "name": "delete_filters",
    "title": "Delete an existing filter",
-   "description": "Delete an existing filter. Delete an existing filter. The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify Site Device Manager Modify The possible error code for the interface…",
+   "description": "Delete an existing filter.",
    "method": "DELETE",
    "version": "v1",
    "path": "/sites/{siteId}/applicationControl/filters/{filterId}",
@@ -2195,7 +2195,7 @@
   {
    "name": "edit_filters",
    "title": "Modify an existing filter",
-   "description": "Modify an existing filter. Modify an existing filter. The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify Site Device Manager Modify The possible error code for the interface…",
+   "description": "Modify an existing filter.",
    "method": "PUT",
    "version": "v1",
    "path": "/sites/{siteId}/applicationControl/filters/{filterId}",
@@ -2240,7 +2240,7 @@
   {
    "name": "get_assign_restrictions",
    "title": "Get application control assigned restriction list",
-   "description": "Get application control assigned restriction list. Get application control assigned restriction list with the given omadacId, siteId. The interface requires one of the permissions: Site Settings Manager View Only Network Config Page View Only Site…",
+   "description": "Get application control assigned restriction list.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/applicationControl/restrictions",
@@ -2273,7 +2273,7 @@
   {
    "name": "add_assign_restriction",
    "title": "Create new restriction assigned to lan network",
-   "description": "Create new restriction assigned to lan network. Create new restriction assigned to lan network. The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify Site Device Manager Modify The possible error…",
+   "description": "Create new restriction assigned to lan network.",
    "method": "POST",
    "version": "v1",
    "path": "/sites/{siteId}/applicationControl/restrictions",
@@ -2313,7 +2313,7 @@
   {
    "name": "delete_assign_restrictions",
    "title": "Delete an existing restriction",
-   "description": "Delete an existing restriction. Delete an existing restriction. The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify Site Device Manager Modify The possible error code for the…",
+   "description": "Delete an existing restriction.",
    "method": "DELETE",
    "version": "v1",
    "path": "/sites/{siteId}/applicationControl/restrictions/{restrictionId}",
@@ -2330,7 +2330,7 @@
   {
    "name": "edit_assign_restrictions",
    "title": "Modify an existing restriction",
-   "description": "Modify an existing restriction. Modify an existing restriction. The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify Site Device Manager Modify The possible error code for the…",
+   "description": "Modify an existing restriction.",
    "method": "PUT",
    "version": "v1",
    "path": "/sites/{siteId}/applicationControl/restrictions/{restrictionId}",
@@ -2371,7 +2371,7 @@
   {
    "name": "get_rules",
    "title": "Get rule list",
-   "description": "Get rule list. Get rule list. The interface requires one of the permissions: Site Settings Manager View Only Network Config Page View Only Site Device Manager View Only The possible error code for the interface in…",
+   "description": "Get rule list.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/applicationControl/rules",
@@ -2411,7 +2411,7 @@
   {
    "name": "add_rule",
    "title": "Create new rule",
-   "description": "Create new rule. Create new rule. The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify Site Device Manager Modify The possible error code for the interface in the…",
+   "description": "Create new rule.",
    "method": "POST",
    "version": "v1",
    "path": "/sites/{siteId}/applicationControl/rules",
@@ -2471,7 +2471,7 @@
   {
    "name": "delete_rules",
    "title": "Delete an existing rule",
-   "description": "Delete an existing rule. Delete an existing rule. The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify Site Device Manager Modify The possible error code for the interface…",
+   "description": "Delete an existing rule.",
    "method": "DELETE",
    "version": "v1",
    "path": "/sites/{siteId}/applicationControl/rules/{ruleId}",
@@ -2488,7 +2488,7 @@
   {
    "name": "edit_rule",
    "title": "Modify an existing rule",
-   "description": "Modify an existing rule. Modify an existing rule. The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify Site Device Manager Modify The possible error code for the interface…",
+   "description": "Modify an existing rule.",
    "method": "PUT",
    "version": "v1",
    "path": "/sites/{siteId}/applicationControl/rules/{ruleId}",
@@ -2544,7 +2544,7 @@
   {
    "name": "get_application_control_status",
    "title": "Get application control general settings",
-   "description": "Get application control general settings. Get application control general settings with the given omadacId, siteId. The possible error code for the interface in the returned body is one of the following error codes (non generic error…",
+   "description": "Get application control general settings.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/applicationControl/status",
@@ -2560,7 +2560,7 @@
   {
    "name": "edit_application_control_status",
    "title": "Modify application control general settings",
-   "description": "Modify application control general settings. Modify application control general settings. The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify Site Device Manager Modify The possible error code…",
+   "description": "Modify application control general settings.",
    "method": "PUT",
    "version": "v1",
    "path": "/sites/{siteId}/applicationControl/status",
@@ -2595,7 +2595,7 @@
   {
    "name": "get_application_control_traffics",
    "title": "Get top 10 application traffics",
-   "description": "Get top 10 application traffics",
+   "description": "Get top 10 application traffics.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/applicationControl/traffics",
@@ -2628,7 +2628,7 @@
   {
    "name": "list_arp_detects",
    "title": "Get arp detect list",
-   "description": "Get arp detect list. Get arp detect list The interface requires one of the permissions: Site Settings Manager View Only Network Config Page View Only",
+   "description": "Get arp detect list.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/arpDetects",
@@ -2661,7 +2661,7 @@
   {
    "name": "create_arp_detects",
    "title": "Create new arp detects",
-   "description": "Create new arp detects. Create new arp detects The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify The possible error code for the interface in the returned body is one of…",
+   "description": "Create new arp detects.",
    "method": "POST",
    "version": "v1",
    "path": "/sites/{siteId}/arpDetects",
@@ -4259,7 +4259,7 @@
           "type": "integer"
          },
          "poeDisplayType": {
-          "description": "PoeDisplayType should be a value as follows: -1: Not Support POE; 0: Support POE; 1: POE(4W); 2: POE(7W); 3: POE(15.4W); 4: POE+(30W); 5: POE++(45W); 6: POE++(60W); 7: POE++(75W); 8: POE++(90W); 9:…",
+          "description": "PoeDisplayType should be a value as follows: -1: Not Support POE; 0: Support POE; 1: POE(4W); 2: POE(7W); 3: POE(15.4W); 4: POE+(30W); 5: POE++(45W); 6: POE++(60W); 7: POE++(75W); 8: POE++(90W); 9: POE++(100W).",
           "format": "int32",
           "type": "integer"
          },
@@ -4997,8 +4997,8 @@
   },
   {
    "name": "get_osw_port_lag_id_vlans",
-   "title": "Get the port or standard port or lag to vlans map of one osw.",
-   "description": "Get the port or standard port or lag to vlans map of one osw.. Get the port or standard port or lag to vlans map of one osw. The interface requires one of the permissions: Site Settings Manager View Only Network Config Page View Only The possible error code for…",
+   "title": "Get the port or standard port or lag to vlans map of one osw",
+   "description": "Get the port or standard port or lag to vlans map of one osw.",
    "method": "POST",
    "version": "v1",
    "path": "/sites/{siteId}/arpDetects/portLagVlans",
@@ -5029,7 +5029,7 @@
   {
    "name": "get_arp_detect_status",
    "title": "Get arp detect status",
-   "description": "Get arp detect status. Get arp detect status The interface requires one of the permissions: Site Settings Manager View Only Network Config Page View Only",
+   "description": "Get arp detect status.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/arpDetects/status",
@@ -5045,7 +5045,7 @@
   {
    "name": "modify_arp_detect_status",
    "title": "Modify arp detect status",
-   "description": "Modify arp detect status. Modify arp detect status The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify The possible error code for the interface in the returned body is one…",
+   "description": "Modify arp detect status.",
    "method": "PATCH",
    "version": "v1",
    "path": "/sites/{siteId}/arpDetects/status",
@@ -5076,7 +5076,7 @@
   {
    "name": "delete_arp_detect",
    "title": "Delete an existing arp detect",
-   "description": "Delete an existing arp detect. Delete an existing arp detect The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify The possible error code for the interface in the returned body is…",
+   "description": "Delete an existing arp detect.",
    "method": "DELETE",
    "version": "v1",
    "path": "/sites/{siteId}/arpDetects/{arpDetectId}",
@@ -5093,7 +5093,7 @@
   {
    "name": "modify_arp_detect",
    "title": "Modify a arp detect",
-   "description": "Modify a arp detect. Modify a arp detect The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify The possible error code for the interface in the returned body is one of…",
+   "description": "Modify a arp detect.",
    "method": "PATCH",
    "version": "v1",
    "path": "/sites/{siteId}/arpDetects/{arpDetectId}",
@@ -6692,7 +6692,7 @@
           "type": "integer"
          },
          "poeDisplayType": {
-          "description": "PoeDisplayType should be a value as follows: -1: Not Support POE; 0: Support POE; 1: POE(4W); 2: POE(7W); 3: POE(15.4W); 4: POE+(30W); 5: POE++(45W); 6: POE++(60W); 7: POE++(75W); 8: POE++(90W); 9:…",
+          "description": "PoeDisplayType should be a value as follows: -1: Not Support POE; 0: Support POE; 1: POE(4W); 2: POE(7W); 3: POE(15.4W); 4: POE+(30W); 5: POE++(45W); 6: POE++(60W); 7: POE++(75W); 8: POE++(90W); 9: POE++(100W).",
           "format": "int32",
           "type": "integer"
          },
@@ -7431,7 +7431,7 @@
   {
    "name": "get_attack_defense_setting",
    "title": "Get attack and defense setting",
-   "description": "Get attack and defense setting. Get attack and defense setting. The interface requires one of the permissions: Site Settings Manager View Only Network Config Page View Only Site Device Manager View Only",
+   "description": "Get attack and defense setting.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/attack-defense",
@@ -7447,7 +7447,7 @@
   {
    "name": "modify_attack_defense_setting",
    "title": "Modify attack and defense setting",
-   "description": "Modify attack and defense setting. Modify attack and defense setting. The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify Site Device Manager Modify The possible error code for the…",
+   "description": "Modify attack and defense setting.",
    "method": "PATCH",
    "version": "v1",
    "path": "/sites/{siteId}/attack-defense",
@@ -7611,7 +7611,7 @@
   {
    "name": "get_default_attack_defense",
    "title": "Get attack and defense default setting",
-   "description": "Get attack and defense default setting. Get attack and defense default setting. The interface requires one of the permissions: Site Settings Manager View Only Network Config Page View Only Site Device Manager View Only",
+   "description": "Get attack and defense default setting.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/attack-defense/default",
@@ -7627,7 +7627,7 @@
   {
    "name": "reset_attack_defense_setting",
    "title": "Reset attack and defense setting",
-   "description": "Reset attack and defense setting. Reset attack and defense setting. The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify Site Device Manager Modify",
+   "description": "Reset attack and defense setting.",
    "method": "PATCH",
    "version": "v1",
    "path": "/sites/{siteId}/attack-defense/reset",
@@ -7643,7 +7643,7 @@
   {
    "name": "get_allow_app",
    "title": "Get allow app",
-   "description": "Get allow app. Get allow app. The interface requires one of the permissions: Site Dashboard Manager View Only",
+   "description": "Get allow app.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/dashboard/allowApp",
@@ -7692,7 +7692,7 @@
   {
    "name": "get_block_app",
    "title": "Get block app",
-   "description": "Get block app. Get block app. The interface requires one of the permissions: Site Dashboard Manager View Only",
+   "description": "Get block app.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/dashboard/blockApp",
@@ -7741,7 +7741,7 @@
   {
    "name": "get_category_app_info",
    "title": "Get app traffic in specific category",
-   "description": "Get app traffic in specific category. Get app traffic in specific category. The interface requires one of the permissions: Site Dashboard Manager View Only",
+   "description": "Get app traffic in specific category.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/dashboard/categoryAppInfo/{familyId}",
@@ -7775,7 +7775,7 @@
   {
    "name": "get_category_info",
    "title": "Get category info",
-   "description": "Get category info. Get category info. The interface requires one of the permissions: Site Dashboard Manager View Only",
+   "description": "Get category info.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/dashboard/categoryInfo",
@@ -7824,7 +7824,7 @@
   {
    "name": "get_category_user_info",
    "title": "Get client traffic in specific category",
-   "description": "Get client traffic in specific category. Get client traffic in specific category. The interface requires one of the permissions: Site Dashboard Manager View Only",
+   "description": "Get client traffic in specific category.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/dashboard/categoryUserInfo/{familyId}",
@@ -7858,7 +7858,7 @@
   {
    "name": "get_client_traffic",
    "title": "Get clients traffic",
-   "description": "Get clients traffic. Get clients traffic. The interface requires one of the permissions: Site Dashboard Manager View Only",
+   "description": "Get clients traffic.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/dashboard/clientTraffic",
@@ -7907,7 +7907,7 @@
   {
    "name": "get_client_traffic_v2",
    "title": "Get clients traffic V2",
-   "description": "Get clients traffic V2. Get clients traffic V2. The interface requires one of the permissions: Site Dashboard Manager View Only",
+   "description": "Get clients traffic V2.",
    "method": "POST",
    "version": "v1",
    "path": "/sites/{siteId}/dashboard/clientTraffic",
@@ -7991,7 +7991,7 @@
   {
    "name": "get_most_active_applications",
    "title": "Get most active applications",
-   "description": "Get most active applications. Get most active applications. The interface requires one of the permissions: Site Dashboard Manager View Only",
+   "description": "Get most active applications.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/dashboard/mostActiveAppTraffic",
@@ -8024,7 +8024,7 @@
   {
    "name": "get_specific_app_info",
    "title": "Get client traffic in specific app",
-   "description": "Get client traffic in specific app. Get client traffic in specific app. The interface requires one of the permissions: Site Dashboard Manager View Only",
+   "description": "Get client traffic in specific app.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/dashboard/specificAppInfo/{applicationId}",
@@ -8058,7 +8058,7 @@
   {
    "name": "get_specific_client_info",
    "title": "Get app traffic in specific client",
-   "description": "Get app traffic in specific client. Get app traffic in specific client. The interface requires one of the permissions: Site Dashboard Manager View Only",
+   "description": "Get app traffic in specific client.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/dashboard/specificClientInfo/{clientMac}",
@@ -8092,7 +8092,7 @@
   {
    "name": "list_dhcp_snoops",
    "title": "Get dhcp snoop list",
-   "description": "Get dhcp snoop list. Get dhcp snoop list The interface requires one of the permissions: Site Settings Manager View Only Network Config Page View Only",
+   "description": "Get dhcp snoop list.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/dhcpSnoops",
@@ -8125,7 +8125,7 @@
   {
    "name": "create_dhcp_snoops",
    "title": "Create new dhcp snoops",
-   "description": "Create new dhcp snoops. Create new dhcp snoops The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify The possible error code for the interface in the returned body is one of…",
+   "description": "Create new dhcp snoops.",
    "method": "POST",
    "version": "v1",
    "path": "/sites/{siteId}/dhcpSnoops",
@@ -9723,7 +9723,7 @@
           "type": "integer"
          },
          "poeDisplayType": {
-          "description": "PoeDisplayType should be a value as follows: -1: Not Support POE; 0: Support POE; 1: POE(4W); 2: POE(7W); 3: POE(15.4W); 4: POE+(30W); 5: POE++(45W); 6: POE++(60W); 7: POE++(75W); 8: POE++(90W); 9:…",
+          "description": "PoeDisplayType should be a value as follows: -1: Not Support POE; 0: Support POE; 1: POE(4W); 2: POE(7W); 3: POE(15.4W); 4: POE+(30W); 5: POE++(45W); 6: POE++(60W); 7: POE++(75W); 8: POE++(90W); 9: POE++(100W).",
           "format": "int32",
           "type": "integer"
          },
@@ -10386,8 +10386,8 @@
   },
   {
    "name": "get_dhcp_snoop_impbs",
-   "title": "Get the impbs with given omadacid, siteid and mac and stackId.",
-   "description": "Get the impbs with given omadacid, siteid and mac and stackId.. Get the impbs with given omadacid, siteid and mac and stackId. The interface requires one of the permissions: Site Settings Manager View Only Network Config Page View Only",
+   "title": "Get the IP-MAC-port bindings (IMPB) learned by DHCP snooping on a switch",
+   "description": "Get the IP-MAC-port bindings (IMPB) learned by DHCP snooping on a switch.",
    "method": "POST",
    "version": "v1",
    "path": "/sites/{siteId}/dhcpSnoops/impbs",
@@ -10442,7 +10442,7 @@
   {
    "name": "get_dhcp_snoop_status",
    "title": "Get dhcp snoop status",
-   "description": "Get dhcp snoop status. Get dhcp snoop status The interface requires one of the permissions: Site Settings Manager View Only Network Config Page View Only",
+   "description": "Get dhcp snoop status.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/dhcpSnoops/status",
@@ -10458,7 +10458,7 @@
   {
    "name": "modify_dhcp_snoop_status",
    "title": "Modify dhcp snoop status",
-   "description": "Modify dhcp snoop status. Modify a dhcp snoop status The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify The possible error code for the interface in the returned body is…",
+   "description": "Modify dhcp snoop status. Modify a dhcp snoop status.",
    "method": "PATCH",
    "version": "v1",
    "path": "/sites/{siteId}/dhcpSnoops/status",
@@ -10485,7 +10485,7 @@
   {
    "name": "delete_dhcp_snoop",
    "title": "Delete an existing dhcp snoop",
-   "description": "Delete an existing dhcp snoop. Delete an existing dhcp snoop The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify The possible error code for the interface in the returned body is…",
+   "description": "Delete an existing dhcp snoop.",
    "method": "DELETE",
    "version": "v1",
    "path": "/sites/{siteId}/dhcpSnoops/{dhcpSnoopId}",
@@ -10502,7 +10502,7 @@
   {
    "name": "modify_dhcp_snoop",
    "title": "Modify a dhcp snoop",
-   "description": "Modify a dhcp snoop. Modify a dhcp snoop The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify The possible error code for the interface in the returned body is one of…",
+   "description": "Modify a dhcp snoop.",
    "method": "PATCH",
    "version": "v1",
    "path": "/sites/{siteId}/dhcpSnoops/{dhcpSnoopId}",
@@ -12101,7 +12101,7 @@
           "type": "integer"
          },
          "poeDisplayType": {
-          "description": "PoeDisplayType should be a value as follows: -1: Not Support POE; 0: Support POE; 1: POE(4W); 2: POE(7W); 3: POE(15.4W); 4: POE+(30W); 5: POE++(45W); 6: POE++(60W); 7: POE++(75W); 8: POE++(90W); 9:…",
+          "description": "PoeDisplayType should be a value as follows: -1: Not Support POE; 0: Support POE; 1: POE(4W); 2: POE(7W); 3: POE(15.4W); 4: POE+(30W); 5: POE++(45W); 6: POE++(60W); 7: POE++(75W); 8: POE++(90W); 9: POE++(100W).",
           "format": "int32",
           "type": "integer"
          },
@@ -12765,7 +12765,7 @@
   {
    "name": "get_firewall_setting",
    "title": "Get firewall setting",
-   "description": "Get firewall setting. Get firewall setting. The interface requires one of the permissions: Site Settings Manager View Only Network Config Page View Only",
+   "description": "Get firewall setting.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/firewall",
@@ -12781,7 +12781,7 @@
   {
    "name": "modify_firewall_setting",
    "title": "Modify firewall setting",
-   "description": "Modify firewall setting. Modify firewall setting. The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify",
+   "description": "Modify firewall setting.",
    "method": "PATCH",
    "version": "v1",
    "path": "/sites/{siteId}/firewall",
@@ -12898,7 +12898,7 @@
   {
    "name": "reset_firewall_setting",
    "title": "Reset firewall setting",
-   "description": "Reset firewall setting. Reset firewall setting. The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify",
+   "description": "Reset firewall setting.",
    "method": "PATCH",
    "version": "v1",
    "path": "/sites/{siteId}/firewall/reset",
@@ -12914,7 +12914,7 @@
   {
    "name": "get_default_firewall_config",
    "title": "Get firewall default setting",
-   "description": "Get firewall default setting. Get firewall default setting. The interface requires one of the permissions: Site Settings Manager View Only Network Config Page View Only",
+   "description": "Get firewall default setting.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/firewall/timeout/default",
@@ -12930,7 +12930,7 @@
   {
    "name": "get_threat_list",
    "title": "Get grid threat list",
-   "description": "Get grid threat list. Get grid threat list. The interface requires one of the permissions: Site Insight Manager View Only Global Threat Manager View Only Device Config Page View Only Site Device Manager View Only",
+   "description": "Get grid threat list.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/ips/grid/threat-management",
@@ -13008,7 +13008,7 @@
   {
    "name": "delete_threat_list",
    "title": "Delete archived ips threat",
-   "description": "Delete archived ips threat. Delete archived ips threat. The interface requires one of the permissions: Site Insight Manager Modify Global Threat Manager Modify Device Config Page Modify Site Device Manager Modify",
+   "description": "Delete archived ips threat.",
    "method": "POST",
    "version": "v1",
    "path": "/sites/{siteId}/ips/threat",
@@ -13054,7 +13054,7 @@
   {
    "name": "operate_threats",
    "title": "Block/Isolate Device/Signature Suppression/Allow ips threat",
-   "description": "Block/Isolate Device/Signature Suppression/Allow ips threat. Block/Isolate Device/Signature Suppression/Allow ips threat. The interface requires one of the permissions: Site Insight Manager Modify Global Threat Manager Modify Device Config Page Modify Site…",
+   "description": "Block/Isolate Device/Signature Suppression/Allow ips threat.",
    "method": "POST",
    "version": "v1",
    "path": "/sites/{siteId}/ips/threat/multi-ops",
@@ -13144,7 +13144,7 @@
   {
    "name": "get_threat_detail",
    "title": "Get threat entry detail",
-   "description": "Get threat entry detail. Get threat entry detail. The interface requires one of the permissions: Site Insight Manager View Only Global Threat Manager View Only Device Config Page View Only Site Device Manager View Only",
+   "description": "Get threat entry detail.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/ips/threat/{threatId}",
@@ -13170,7 +13170,7 @@
   {
    "name": "get_mac_filtering_general_setting",
    "title": "Get MAC filtering general setting",
-   "description": "Get MAC filtering general setting. Get MAC filtering general setting. The interface requires one of the permissions: Site Settings Manager View Only Device Config Page View Only Site Device Manager View Only",
+   "description": "Get MAC filtering general setting.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/mac-filter",
@@ -13186,7 +13186,7 @@
   {
    "name": "modify_mac_filtering_general_setting",
    "title": "Modify MAC filtering general setting",
-   "description": "Modify MAC filtering general setting. Modify MAC filtering general setting. The interface requires one of the permissions: Site Settings Manager Modify Device Config Page Modify Site Device Manager Modify The possible error code for the…",
+   "description": "Modify MAC filtering general setting.",
    "method": "PATCH",
    "version": "v1",
    "path": "/sites/{siteId}/mac-filter",
@@ -13251,7 +13251,7 @@
   {
    "name": "create_mac_filtering",
    "title": "Create MAC filtering",
-   "description": "Create MAC filtering. Create MAC filtering. The interface requires one of the permissions: Site Settings Manager Modify Device Config Page Modify Site Device Manager Modify The possible error code for the interface in…",
+   "description": "Create MAC filtering.",
    "method": "POST",
    "version": "v1",
    "path": "/sites/{siteId}/mac-filters",
@@ -13326,7 +13326,7 @@
   {
    "name": "list_allow_mac_filtering",
    "title": "Get allow MAC filtering list",
-   "description": "Get allow MAC filtering list. Get allow MAC filtering list. The interface requires one of the permissions: Site Settings Manager View Only Device Config Page View Only Site Device Manager View Only",
+   "description": "Get allow MAC filtering list.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/mac-filters/allow",
@@ -13359,7 +13359,7 @@
   {
    "name": "list_deny_mac_filtering",
    "title": "Get deny MAC filtering list",
-   "description": "Get deny MAC filtering list. Get deny MAC filtering list. The interface requires one of the permissions: Site Settings Manager View Only Device Config Page View Only Site Device Manager View Only",
+   "description": "Get deny MAC filtering list.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/mac-filters/deny",
@@ -13392,7 +13392,7 @@
   {
    "name": "delete_mac_filtering",
    "title": "Delete MAC filtering",
-   "description": "Delete MAC filtering. Delete MAC filtering. The interface requires one of the permissions: Site Settings Manager Modify Device Config Page Modify Site Device Manager Modify",
+   "description": "Delete MAC filtering.",
    "method": "DELETE",
    "version": "v1",
    "path": "/sites/{siteId}/mac-filters/{filterId}",
@@ -13409,7 +13409,7 @@
   {
    "name": "modify_mac_filtering",
    "title": "Modify MAC filtering",
-   "description": "Modify MAC filtering. Modify MAC filtering. The interface requires one of the permissions: Site Settings Manager Modify Device Config Page Modify Site Device Manager Modify The possible error code for the interface in…",
+   "description": "Modify MAC filtering.",
    "method": "PATCH",
    "version": "v1",
    "path": "/sites/{siteId}/mac-filters/{filterId}",
@@ -13485,7 +13485,7 @@
   {
    "name": "get_ips_config",
    "title": "Get site IDS/IPS config",
-   "description": "Get site IDS/IPS config. Get site IDS/IPS config The interface requires one of the permissions: Site Settings Manager View Only Network Config Page View Only Site Device Manager View Only",
+   "description": "Get site IDS/IPS config.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/network-security/ips",
@@ -13501,7 +13501,7 @@
   {
    "name": "modify_ips_config",
    "title": "Modify site IDS/IPS config",
-   "description": "Modify site IDS/IPS config. Modify site IDS/IPS config The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify Site Device Manager Modify The possible error code for the interface…",
+   "description": "Modify site IDS/IPS config.",
    "method": "PATCH",
    "version": "v1",
    "path": "/sites/{siteId}/network-security/ips",
@@ -13514,9 +13514,9 @@
      "description": "IPS config entity",
      "properties": {
       "customCategories": {
-       "description": "Custom IDS/IPS categories list, if parameter[Dplevel] is 3, customCategories is needed.CustomCategories should be a list as follow: 1: Botcc, 2: Worm, 3: Malware, 4: Mobile_Malware, 6: P2P, 7: Tor,…",
+       "description": "Custom IDS/IPS categories list, if parameter[Dplevel] is 3, customCategories is needed.CustomCategories should be a list as follow: 1: Botcc, 2: Worm, 3: Malware, 4: Mobile_Malware, 6: P2P, 7: Tor, 8: Exploit, 9: Shellcode, 14: Activex, 15: DNS, 18: User Agents, 24: DShield",
        "items": {
-        "description": "Custom IDS/IPS categories list, if parameter[Dplevel] is 3, customCategories is needed.CustomCategories should be a list as follow: 1: Botcc, 2: Worm, 3: Malware, 4: Mobile_Malware, 6: P2P, 7: Tor,…",
+        "description": "Custom IDS/IPS categories list, if parameter[Dplevel] is 3, customCategories is needed.CustomCategories should be a list as follow: 1: Botcc, 2: Worm, 3: Malware, 4: Mobile_Malware, 6: P2P, 7: Tor, 8: Exploit, 9: Shellcode, 14: Activex, 15: DNS, 18: User Agents, 24: DShield",
         "format": "int32",
         "type": "integer"
        },
@@ -13541,7 +13541,7 @@
        "type": "integer"
       },
       "timeRangeId": {
-       "description": "This field represents Time Range ID. Time Range can be created using 'Create time range profile' interface, and Time Range ID can be obtained from 'Get time range profile list' interface. If…",
+       "description": "This field represents Time Range ID. Time Range can be created using 'Create time range profile' interface, and Time Range ID can be obtained from 'Get time range profile list' interface. If parameter[timeRangeId] is null, IDS/IPS will be effective in all time ranges.",
        "type": "string"
       }
      },
@@ -13559,7 +13559,7 @@
   {
    "name": "edit_allow_list",
    "title": "Edit allow list",
-   "description": "Edit allow list. Modify an allow list entry. The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify Site Device Manager Modify The possible error code for the…",
+   "description": "Edit allow list. Modify an allow list entry.",
    "method": "PATCH",
    "version": "v1",
    "path": "/sites/{siteId}/network-security/ips/allow-list",
@@ -13611,7 +13611,7 @@
   {
    "name": "create_allow_list",
    "title": "Create new allow list",
-   "description": "Create new allow list. Create new allow list. The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify Site Device Manager Modify The possible error code for the interface in…",
+   "description": "Create new allow list.",
    "method": "POST",
    "version": "v1",
    "path": "/sites/{siteId}/network-security/ips/allow-list",
@@ -13656,7 +13656,7 @@
   {
    "name": "delete_allow_list",
    "title": "Delete allow list",
-   "description": "Delete allow list. Delete allow List by entry id. The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify Site Device Manager Modify",
+   "description": "Delete allow List by entry id.",
    "method": "DELETE",
    "version": "v1",
    "path": "/sites/{siteId}/network-security/ips/allow-list/{entryId}",
@@ -13673,7 +13673,7 @@
   {
    "name": "delete_block_list",
    "title": "Delete block list",
-   "description": "Delete block list. Delete block list by entry id. The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify Site Device Manager Modify",
+   "description": "Delete block list by entry id.",
    "method": "DELETE",
    "version": "v1",
    "path": "/sites/{siteId}/network-security/ips/block-list/{entryId}",
@@ -13690,7 +13690,7 @@
   {
    "name": "list_allow_list",
    "title": "Get grid ips allow list",
-   "description": "Get grid ips allow list. Obtain grid allow list. The interface requires one of the permissions: Site Settings Manager View Only Network Config Page View Only Site Device Manager View Only",
+   "description": "Get grid ips allow list. Obtain grid allow list.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/network-security/ips/grid/allow-list",
@@ -13730,7 +13730,7 @@
   {
    "name": "list_block_list",
    "title": "Get grid IPS block list",
-   "description": "Get grid IPS block list. Obtain the grid IPS block list. The interface requires one of the permissions: Site Settings Manager View Only Network Config Page View Only Site Device Manager View Only",
+   "description": "Get grid IPS block list. Obtain the grid IPS block list.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/network-security/ips/grid/block-list",
@@ -13770,7 +13770,7 @@
   {
    "name": "list_signature",
    "title": "Get signature list",
-   "description": "Get signature list. Get signature list The interface requires one of the permissions: Site Settings Manager View Only Network Config Page View Only Site Device Manager View Only",
+   "description": "Get signature list.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/network-security/ips/signature",
@@ -13803,7 +13803,7 @@
   {
    "name": "delete_signature",
    "title": "Delete signature",
-   "description": "Delete signature. Delete signature The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify Site Device Manager Modify",
+   "description": "Delete signature.",
    "method": "DELETE",
    "version": "v1",
    "path": "/sites/{siteId}/network-security/ips/signature/{signId}",
@@ -13820,7 +13820,7 @@
   {
    "name": "modify_signature",
    "title": "Modify signature",
-   "description": "Modify signature. Modify signature The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify Site Device Manager Modify",
+   "description": "Modify signature.",
    "method": "PATCH",
    "version": "v1",
    "path": "/sites/{siteId}/network-security/ips/signature/{signId}",
@@ -13871,7 +13871,7 @@
   {
    "name": "get_wids_config",
    "title": "Get wireless IDS config",
-   "description": "Get wireless IDS config. Get wireless IDS config. The interface requires one of the permissions: Site Settings Manager View Only",
+   "description": "Get wireless IDS config.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/network-security/wireless-ids",
@@ -13887,7 +13887,7 @@
   {
    "name": "modify_wids_config",
    "title": "Modify wireless IDS config",
-   "description": "Modify wireless IDS config. Modify wireless IDS config. The interface requires one of the permissions: Site Settings Manager Modify",
+   "description": "Modify wireless IDS config.",
    "method": "PUT",
    "version": "v1",
    "path": "/sites/{siteId}/network-security/wireless-ids",
@@ -13899,9 +13899,9 @@
     "schema": {
      "properties": {
       "detection": {
-       "description": "Wireless IDS detection type, the value is returned only when level is custom(2); It should be a value as follows: 0: Signature_disassociation_broadcast; 1: Signature_deauth_broadcast; 2:…",
+       "description": "Wireless IDS detection type, the value is returned only when level is custom(2); It should be a value as follows: 0: Signature_disassociation_broadcast; 1: Signature_deauth_broadcast; 2: Detect_apspoofing; 3: Detect_adhoc_using_valid_ssid; 4: Detect_malformed_large_duration; 5: Detect_overflow_eapol_key; 6: Detect_ap_impersonation; 7: Detect_ht_greenfield; 8: Detect_incomplete_ie; 9: Detect_malformed_htie; 10: Detect_malformed_frame_auth; 11: Detect_malformed_assoc_req; 12: Detect_valid_ssid_misuse; 13: Detect_adhoc_network; 14: Detect_client_flood; 16: Detect_power_save_dos_flood_attack; 17: Detect_violence_break.",
        "items": {
-        "description": "Wireless IDS detection type, the value is returned only when level is custom(2); It should be a value as follows: 0: Signature_disassociation_broadcast; 1: Signature_deauth_broadcast; 2:…",
+        "description": "Wireless IDS detection type, the value is returned only when level is custom(2); It should be a value as follows: 0: Signature_disassociation_broadcast; 1: Signature_deauth_broadcast; 2: Detect_apspoofing; 3: Detect_adhoc_using_valid_ssid; 4: Detect_malformed_large_duration; 5: Detect_overflow_eapol_key; 6: Detect_ap_impersonation; 7: Detect_ht_greenfield; 8: Detect_incomplete_ie; 9: Detect_malformed_htie; 10: Detect_malformed_frame_auth; 11: Detect_malformed_assoc_req; 12: Detect_valid_ssid_misuse; 13: Detect_adhoc_network; 14: Detect_client_flood; 16: Detect_power_save_dos_flood_attack; 17: Detect_violence_break.",
         "format": "int32",
         "type": "integer"
        },
@@ -13932,7 +13932,7 @@
   {
    "name": "get_wips_config",
    "title": "Get wireless IPS config",
-   "description": "Get wireless IPS config. Get wireless IPS config. The interface requires one of the permissions: Site Settings Manager View Only",
+   "description": "Get wireless IPS config.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/network-security/wireless-ips",
@@ -13948,7 +13948,7 @@
   {
    "name": "modify_wips_config",
    "title": "Modify wireless IPS config",
-   "description": "Modify wireless IPS config. Modify wireless IPS config. The interface requires one of the permissions: Site Settings Manager Modify",
+   "description": "Modify wireless IPS config.",
    "method": "PUT",
    "version": "v1",
    "path": "/sites/{siteId}/network-security/wireless-ips",
@@ -13993,7 +13993,7 @@
   {
    "name": "get_session_limit",
    "title": "Get session limit",
-   "description": "Get session limit. Get session limit. The interface requires one of the permissions: Site Settings Manager View Only Network Config Page View Only Site Device Manager View Only",
+   "description": "Get session limit.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/session-limit",
@@ -14009,7 +14009,7 @@
   {
    "name": "modify_session_limit",
    "title": "Modify session limit",
-   "description": "Modify session limit. Modify session limit. The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify Site Device Manager Modify",
+   "description": "Modify session limit.",
    "method": "PATCH",
    "version": "v1",
    "path": "/sites/{siteId}/session-limit",
@@ -14039,7 +14039,7 @@
   {
    "name": "list_session_limit_rule",
    "title": "Get session limit rule list",
-   "description": "Get session limit rule list. Get session limit rule list. The interface requires one of the permissions: Site Settings Manager View Only Network Config Page View Only Site Device Manager View Only",
+   "description": "Get session limit rule list.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/session-limit/rules",
@@ -14072,7 +14072,7 @@
   {
    "name": "modify_session_limit_rule_index",
    "title": "Modify session limit rule index",
-   "description": "Modify session limit rule index. Modify session limit rule index. The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify Site Device Manager Modify",
+   "description": "Modify session limit rule index.",
    "method": "PATCH",
    "version": "v1",
    "path": "/sites/{siteId}/session-limit/rules",
@@ -14107,7 +14107,7 @@
   {
    "name": "create_session_limit_rule",
    "title": "Create session limit rule",
-   "description": "Create session limit rule. Create session limit rule. The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify Site Device Manager Modify The possible error code for the interface…",
+   "description": "Create session limit rule.",
    "method": "POST",
    "version": "v1",
    "path": "/sites/{siteId}/session-limit/rules",
@@ -14132,9 +14132,9 @@
        "type": "string"
       },
       "sourceIds": {
-       "description": "Source IDs of the session limit rule, only for network and IP group type.Network can be created using 'Create LAN network' interface, and network ID can be obtained from 'Get LAN network list'…",
+       "description": "Source IDs of the session limit rule, only for network and IP group type.Network can be created using 'Create LAN network' interface, and network ID can be obtained from 'Get LAN network list' interface. IP group can be created using 'Create a new group profile' interface, and IP group ID can be obtained from 'Get group profile list' interface.",
        "items": {
-        "description": "Source IDs of the session limit rule, only for network and IP group type.Network can be created using 'Create LAN network' interface, and network ID can be obtained from 'Get LAN network list'…",
+        "description": "Source IDs of the session limit rule, only for network and IP group type.Network can be created using 'Create LAN network' interface, and network ID can be obtained from 'Get LAN network list' interface. IP group can be created using 'Create a new group profile' interface, and IP group ID can be obtained from 'Get group profile list' interface.",
         "type": "string"
        },
        "type": "array"
@@ -14166,7 +14166,7 @@
   {
    "name": "delete_session_limit_rule",
    "title": "Delete session limit rule",
-   "description": "Delete session limit rule. Delete session limit rule. The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify Site Device Manager Modify",
+   "description": "Delete session limit rule.",
    "method": "DELETE",
    "version": "v1",
    "path": "/sites/{siteId}/session-limit/rules/{ruleId}",
@@ -14183,7 +14183,7 @@
   {
    "name": "modify_session_limit_rule",
    "title": "Modify session limit rule",
-   "description": "Modify session limit rule. Modify session limit rule. The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify Site Device Manager Modify The possible error code for the interface…",
+   "description": "Modify session limit rule.",
    "method": "PATCH",
    "version": "v1",
    "path": "/sites/{siteId}/session-limit/rules/{ruleId}",
@@ -14209,9 +14209,9 @@
        "type": "string"
       },
       "sourceIds": {
-       "description": "Source IDs of the session limit rule, only for network and IP group type.Network can be created using 'Create LAN network' interface, and network ID can be obtained from 'Get LAN network list'…",
+       "description": "Source IDs of the session limit rule, only for network and IP group type.Network can be created using 'Create LAN network' interface, and network ID can be obtained from 'Get LAN network list' interface. IP group can be created using 'Create a new group profile' interface, and IP group ID can be obtained from 'Get group profile list' interface.",
        "items": {
-        "description": "Source IDs of the session limit rule, only for network and IP group type.Network can be created using 'Create LAN network' interface, and network ID can be obtained from 'Get LAN network list'…",
+        "description": "Source IDs of the session limit rule, only for network and IP group type.Network can be created using 'Create LAN network' interface, and network ID can be obtained from 'Get LAN network list' interface. IP group can be created using 'Create a new group profile' interface, and IP group ID can be obtained from 'Get group profile list' interface.",
         "type": "string"
        },
        "type": "array"
@@ -14243,7 +14243,7 @@
   {
    "name": "clear_dpi_data",
    "title": "Clear DPI data",
-   "description": "Clear DPI data. Clear all DPI data. The interface requires one of the permissions: Site Settings Manager Modify Site Statics Manager Modify Network Config Page Modify Site Device Manager Modify",
+   "description": "Clear DPI data. Clear all DPI data.",
    "method": "DELETE",
    "version": "v1",
    "path": "/sites/{siteId}/stat/dpi",
@@ -14280,7 +14280,7 @@
   {
    "name": "get_client_traffic_list",
    "title": "Get clients traffic list",
-   "description": "Get clients traffic list. Get clients traffic list. The interface requires one of the permissions: Site Statics Manager View Only Site Network Report Manager View Only",
+   "description": "Get clients traffic list.",
    "method": "POST",
    "version": "v1",
    "path": "/sites/{siteId}/stat/dpi/clients/trafficList",
@@ -14361,7 +14361,7 @@
   {
    "name": "modify_url_filtering_rule_index",
    "title": "Modify URL filtering rule index",
-   "description": "Modify URL filtering rule index. Modify URL filtering rule index. The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify Site Device Manager Modify",
+   "description": "Modify URL filtering rule index.",
    "method": "PATCH",
    "version": "v1",
    "path": "/sites/{siteId}/url-filters",
@@ -14401,7 +14401,7 @@
   {
    "name": "create_url_filtering_rule",
    "title": "Create URL filtering rule",
-   "description": "Create URL filtering rule. Create URL filtering rule. The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify Site Device Manager Modify The possible error code for the interface…",
+   "description": "Create URL filtering rule.",
    "method": "POST",
    "version": "v1",
    "path": "/sites/{siteId}/url-filters",
@@ -14457,9 +14457,9 @@
        "type": "integer"
       },
       "sourceIds": {
-       "description": "Source IDs of the URL filtering. Network can be created using 'Create LAN network' interface, and network ID can be obtained from 'Get LAN network list' interface. IP group can be created using…",
+       "description": "Source IDs of the URL filtering. Network can be created using 'Create LAN network' interface, and network ID can be obtained from 'Get LAN network list' interface. IP group can be created using 'Create a new group profile' interface, and IP group ID can be obtained from 'Get group profile list' interface. SSID can be created using 'Create new SSID' interface, and SSID ID can be obtained from 'Get SSID list' interface.",
        "items": {
-        "description": "Source IDs of the URL filtering. Network can be created using 'Create LAN network' interface, and network ID can be obtained from 'Get LAN network list' interface. IP group can be created using…",
+        "description": "Source IDs of the URL filtering. Network can be created using 'Create LAN network' interface, and network ID can be obtained from 'Get LAN network list' interface. IP group can be created using 'Create a new group profile' interface, and IP group ID can be obtained from 'Get group profile list' interface. SSID can be created using 'Create new SSID' interface, and SSID ID can be obtained from 'Get SSID list' interface.",
         "type": "string"
        },
        "type": "array"
@@ -14511,7 +14511,7 @@
   {
    "name": "get_category",
    "title": "Get Category",
-   "description": "Get Category. Get Category. The interface requires one of the permissions: Site Settings Manager View Only Network Config Page View Only Site Device Manager View Only",
+   "description": "Get Category.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/url-filters/category",
@@ -14527,7 +14527,7 @@
   {
    "name": "list_eap_rule",
    "title": "Get URL filtering rule list for eap",
-   "description": "Get URL filtering rule list for eap. Get URL filtering rule list for eap. The interface requires one of the permissions: Site Settings Manager View Only Network Config Page View Only",
+   "description": "Get URL filtering rule list for eap.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/url-filters/eap",
@@ -14560,7 +14560,7 @@
   {
    "name": "list_gateway_rule",
    "title": "Get URL filtering rule list for gateway",
-   "description": "Get URL filtering rule list for gateway. Get URL filtering rule list for gateway. The interface requires one of the permissions: Site Settings Manager View Only Network Config Page View Only Site Device Manager View Only",
+   "description": "Get URL filtering rule list for gateway.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/url-filters/gateway",
@@ -14593,7 +14593,7 @@
   {
    "name": "get_url_filter_general",
    "title": "Get Content Filter Global",
-   "description": "Get Content Filter Global. Get Content Filter Global. The interface requires one of the permissions: Site Settings Manager View Only Network Config Page View Only Site Device Manager View Only",
+   "description": "Get Content Filter Global.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/url-filters/globalUrlFilter",
@@ -14609,7 +14609,7 @@
   {
    "name": "modify_url_filter_general",
    "title": "Edit Content Filter Global",
-   "description": "Edit Content Filter Global. Edit Content Filter Global. The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify Site Device Manager Modify",
+   "description": "Edit Content Filter Global.",
    "method": "PATCH",
    "version": "v1",
    "path": "/sites/{siteId}/url-filters/globalUrlFilter",
@@ -14648,7 +14648,7 @@
   {
    "name": "delete_url_filtering_rule",
    "title": "Delete URL filtering rule",
-   "description": "Delete URL filtering rule. Delete URL filtering rule. The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify Site Device Manager Modify",
+   "description": "Delete URL filtering rule.",
    "method": "DELETE",
    "version": "v1",
    "path": "/sites/{siteId}/url-filters/{ruleId}",
@@ -14665,7 +14665,7 @@
   {
    "name": "modify_url_filtering_rule",
    "title": "Modify URL filtering rule",
-   "description": "Modify URL filtering rule. Modify URL filtering rule. The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify Site Device Manager Modify The possible error code for the interface…",
+   "description": "Modify URL filtering rule.",
    "method": "PATCH",
    "version": "v1",
    "path": "/sites/{siteId}/url-filters/{ruleId}",
@@ -14722,9 +14722,9 @@
        "type": "integer"
       },
       "sourceIds": {
-       "description": "Source IDs of the URL filtering. Network can be created using 'Create LAN network' interface, and network ID can be obtained from 'Get LAN network list' interface. IP group can be created using…",
+       "description": "Source IDs of the URL filtering. Network can be created using 'Create LAN network' interface, and network ID can be obtained from 'Get LAN network list' interface. IP group can be created using 'Create a new group profile' interface, and IP group ID can be obtained from 'Get group profile list' interface. SSID can be created using 'Create new SSID' interface, and SSID ID can be obtained from 'Get SSID list' interface.",
        "items": {
-        "description": "Source IDs of the URL filtering. Network can be created using 'Create LAN network' interface, and network ID can be obtained from 'Get LAN network list' interface. IP group can be created using…",
+        "description": "Source IDs of the URL filtering. Network can be created using 'Create LAN network' interface, and network ID can be obtained from 'Get LAN network list' interface. IP group can be created using 'Create a new group profile' interface, and IP group ID can be obtained from 'Get group profile list' interface. SSID can be created using 'Create new SSID' interface, and SSID ID can be obtained from 'Get SSID list' interface.",
         "type": "string"
        },
        "type": "array"

@@ -52,6 +52,19 @@ A read says what it returns and when to use it ("Read this before any
 upgrade"). Answers can guide the next step too: a `next` field saying what to
 do now, an `effect` field repeating what the change cuts.
 
+Every description, read or change, written by hand or generated:
+
+- names the object it is about, so that no two tools of a bundle read the same;
+- is whole: a cut text, of a tool or of an argument, can hide the value or the
+  rule that matters;
+- leaves out what does not help to choose or to call the tool (permissions,
+  error codes, ids the server fills in by itself).
+
+A generated bundle gets there in its generator, never by editing `tools.json`.
+An operation its editor deprecated stays as long as the bundle has no
+replacement, and says which tool to prefer when there is one.
+`tests/test_descriptions.py` checks these rules.
+
 ## 4. Guardrails in code
 
 What would be costly to get wrong is enforced by the server, not left to the
@@ -172,6 +185,8 @@ from the official MCP Registry.
 |---|---|---|---|---|
 | omada | yes | reboot, firmware, upgrade plan, manual upgrade | reboot, firmware | firmware, manual firmware |
 | omada-network | yes, by family | deletions and changes that can cut access | WAN and Internet changes | no |
+| omada-vpn | yes, by family | every change | SD-WAN | no |
+| omada-security | yes, by family | deletions and changes that can cut access | no | no |
 | freebox | yes | Wi-Fi off, port forwarding off or deleted, blocking, parental denied, reboot | reboot | no |
 | synology | yes | block_ip (and local or too wide addresses refused) | no reboot or upgrade tool | no |
 | ovh-domains | yes, by family | deletions, record and redirection changes, name servers, DNSSEC, DS and glue records, zone reset, import, restore | name servers, DNSSEC, DS and glue records, zone reset, import, restore | no |
@@ -184,6 +199,7 @@ from the official MCP Registry.
 - [ ] No generic API tool
 - [ ] Two instruction texts, with the rules of the domain (`guards.rules`)
 - [ ] Descriptions of changes: EFFECT, BEFORE, RULES, AFTER (`guards.describe`)
+- [ ] Every description whole, specific, without boilerplate (`tests/test_descriptions.py`)
 - [ ] `confirm` on every change that cuts access
 - [ ] Plan then apply, ordered, one step at a time, for operations in several steps
 - [ ] Maintenance window setting if the server can reboot or upgrade something
