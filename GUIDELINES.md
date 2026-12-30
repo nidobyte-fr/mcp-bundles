@@ -147,6 +147,12 @@ author's.
   as the release (`3.5.0`) once it has run on a real device. MCP Gateway
   orders them right (3.4.0 < 3.5.0-beta.1 < 3.5.0) and offers each one as
   an update.
+- `python3 scripts/check_device.py <bundle>` calls every read tool on a real
+  device, with changes off, and writes a report without any answer of the
+  device. Run it before a bundle leaves `experimental`, and after a change of
+  its generator: no `bug` left, and every `error` or `absent` explained by the
+  device or its version. It says nothing about the changes: those are tried by
+  hand, one by one.
 - `"stage"` in the bundle's `catalog.json` says how far it is tested:
   `experimental` (written and tested against fakes), `beta` (in real use,
   changes still moving) or `stable`. MCP Gateway shows it on the card.
@@ -189,5 +195,6 @@ from the official MCP Registry.
 - [ ] Maintenance window setting if the server can reboot or upgrade something
 - [ ] Tests for every guardrail
 - [ ] Connections as in section 5: `shared/tls.py`, `verify_ssl` on by default, `cert_fingerprint` setting
+- [ ] Reads checked on a real device (`scripts/check_device.py`) before it leaves `experimental`
 - [ ] Changelog entry, en and fr
 - [ ] Version `0.1.0` and `"stage": "experimental"` for a new bundle; a pre-release for a risky change
