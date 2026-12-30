@@ -184,6 +184,21 @@ shared/tls.py                HTTPS: certificate checked by default, or pinned by
    A published version never changes: if its sources change without a new
    version, the CI fails.
 
+## Check a bundle on your device
+
+The tests run against fake devices. With the real one, from a clone of this
+repository (Python 3.10 or later, nothing to install):
+
+```
+python3 scripts/check_device.py omada-network
+```
+
+It asks for the settings of the bundle, calls its read tools one by one with
+changes forced off, and writes a report in `check-reports/`: which tools
+answer, which operations the device does not have, which fail and why. The
+settings are not saved, and the report holds no answer of the device. A `bug`
+in it is worth an issue.
+
 ## License
 
 MIT
