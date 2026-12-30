@@ -164,6 +164,77 @@ RENAMES = {
 }
 
 
+# Descriptions of the API that do not say what the operation is about.
+VAGUE = re.compile(r"^(Get|Alter) this object properties\b|^Get record object properties\b", re.IGNORECASE)
+# Descriptions of the API that name the wrong object.
+FIXES = {
+    "delete_account_filter_rule": "Delete a rule of a filter",
+    "delete_delegated_account_filter_rule": "Delete a rule of a filter",
+    "delete_dump": "Delete dump before expiration date, whatever its database (it may no longer exist)",
+}
+# Words of the paths that do not read well once split.
+WORDS = {"cdn": "CDN", "ssl": "SSL", "dns": "DNS", "acl": "access (ACL)", "ovh config": "runtime configuration (ovhConfig)",
+         "own logs": "logs access (ownLogs)", "user logs": "user", "dyn host": "DynHost", "mailinglist": "mailing list",
+         "extra sql perso": "extra database offer (extraSqlPerso)", "indy": "multi-domain user (indy)",
+         "freedom": "freedom domain", "responder": "automatic reply", "migrate": "migration",
+         "dump": "database dump", "module list": "available module", "module": "module (CMS)",
+         "email": "e-mail sending by scripts", "service infos": "contract and renewal information",
+         "destination email address": "destination address",
+         "account": "mailbox", "delegated account": "delegated mailbox", "zone": "DNS zone", "user": "FTP/SSH user"}
+ROOTS = {"/domain": "domain name", "/hosting/web": "web hosting", "/email/domain": "e-mail domain"}
+FIELDS_MAX = 12
+
+
+def subject(path: str, prefix: str, action: bool = False) -> str:
+    """What a path is about, from its fixed parts: "mailbox filter rule"."""
+    rel = path[len(prefix):] if path.startswith(prefix) else path
+    segments = [s for s in rel.split("/") if s and not s.startswith("{")]
+    if action and len(segments) > 1:  # the last part is what the operation does, its text says it
+        segments = segments[:-1]
+    words = [snake(s).replace("_", " ") for s in segments]
+    if words[:1] == ["task"]:  # task/filter: a filter task
+        words = words[1:] + ["task"]
+    words = [WORDS.get(w, w) for w in words]
+    # "database/dump": a database dump, not a "database database dump".
+    words = [w for i, w in enumerate(words) if not (i + 1 < len(words) and words[i + 1].startswith(w + " "))]
+    return " ".join(words) or ROOTS[prefix]
+
+
+def fields(models: dict, type_name: str) -> str:
+    """The fields a read returns, from the model of its answer."""
+    names = sorted((models.get(type_name.rstrip("[]")) or {}).get("properties") or {})
+    names = [n for n in names if n not in ("iam", "taskId")]
+    if len(names) > FIELDS_MAX:
+        return ", ".join(names[:FIELDS_MAX]) + f" and {len(names) - FIELDS_MAX} more"
+    return ", ".join(names)
+
+
+def clearer(tools: list[dict], prefix: str, models: dict) -> None:
+    """Rewrite the descriptions that say nothing ("Get this object
+    properties"), then tell apart those shared by several tools."""
+    for tool in tools:
+        if tool["name"] in FIXES:
+            tool["title"], tool["description"] = short(FIXES[tool["name"]], 80), FIXES[tool["name"]]
+        match = VAGUE.match(tool["description"])
+        if not match:
+            continue
+        verb = "Change" if match.group(1) and match.group(1).lower() == "alter" else "Get"
+        what = f"{verb} the settings of: " if verb == "Change" else "Get the details of: "
+        rest = tool["description"][match.end():]
+        text = what + subject(tool["path"], prefix) + rest
+        returned = fields(models, tool["returns"]) if verb == "Get" else ""
+        tool["title"] = short(text, 80)
+        tool["description"] = text + (f". Returns {returned}" if returned else "")
+    count: dict[str, int] = {}
+    for tool in tools:
+        count[tool["description"]] = count.get(tool["description"], 0) + 1
+    for tool in tools:
+        if count[tool["description"]] > 1:
+            action = tool["method"] == "POST" and not tool["name"].startswith("create_")
+            text = f"{tool['description']} ({subject(tool['path'], prefix, action)})"
+            tool["title"], tool["description"] = short(text, 80), text
+
+
 def short(text: str | None, limit: int = TEXT_MAX) -> str:
     text = re.sub(r"<[^>]+>", " ", str(text or ""))
     text = re.sub(r"\s+", " ", text).strip()
@@ -336,6 +407,7 @@ def build(family: str, live: bool = False) -> list[dict]:
                     "window": window,
                 })
             tools.append(tool)
+        clearer(tools, prefix, doc.get("models") or {})
     for tool in tools:
         params = [p["name"] for p in tool["pathParams"]]
         tool["serviceParam"] = params[0] if params and params[0] in spec["service"] else ""

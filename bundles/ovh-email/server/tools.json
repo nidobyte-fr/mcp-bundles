@@ -18,8 +18,8 @@
   },
   {
    "name": "get_email_domain",
-   "title": "Get this object properties",
-   "description": "Get this object properties",
+   "title": "Get the details of: e-mail domain",
+   "description": "Get the details of: e-mail domain. Returns allowedAccountSize, creationDate, domain, filerz, isMXValid, isSPFValid, linkTo, migratedMXPlanServiceName, offer, status",
    "method": "GET",
    "path": "/email/domain/{domain}",
    "pathParams": [
@@ -170,8 +170,8 @@
   },
   {
    "name": "get_account",
-   "title": "Get this object properties",
-   "description": "Get this object properties",
+   "title": "Get the details of: mailbox",
+   "description": "Get the details of: mailbox. Returns accountName, description, domain, email, isBlocked, size",
    "method": "GET",
    "path": "/email/domain/{domain}/account/{accountName}",
    "pathParams": [
@@ -200,8 +200,8 @@
   },
   {
    "name": "update_account",
-   "title": "Alter this object properties",
-   "description": "Alter this object properties",
+   "title": "Change the settings of: mailbox",
+   "description": "Change the settings of: mailbox",
    "method": "PUT",
    "path": "/email/domain/{domain}/account/{accountName}",
    "pathParams": [
@@ -250,8 +250,8 @@
   },
   {
    "name": "change_password_account",
-   "title": "Change mailbox password (length : [9;30], no space at begin and end, no accent)",
-   "description": "Change mailbox password (length : [9;30], no space at begin and end, no accent)",
+   "title": "Change mailbox password (length : [9;30], no space at begin and end, no…",
+   "description": "Change mailbox password (length : [9;30], no space at begin and end, no accent) (mailbox)",
    "method": "POST",
    "path": "/email/domain/{domain}/account/{accountName}/changePassword",
    "pathParams": [
@@ -406,8 +406,8 @@
   },
   {
    "name": "get_account_delegation",
-   "title": "Get this object properties",
-   "description": "Get this object properties",
+   "title": "Get the details of: mailbox delegation",
+   "description": "Get the details of: mailbox delegation. Returns accountId",
    "method": "GET",
    "path": "/email/domain/{domain}/account/{accountName}/delegation/{accountId}",
    "pathParams": [
@@ -443,8 +443,8 @@
   },
   {
    "name": "list_account_filter",
-   "title": "Get filters",
-   "description": "Get filters",
+   "title": "Get filters (mailbox filter)",
+   "description": "Get filters (mailbox filter)",
    "method": "GET",
    "path": "/email/domain/{domain}/account/{accountName}/filter",
    "pathParams": [
@@ -474,8 +474,8 @@
   },
   {
    "name": "create_account_filter",
-   "title": "Create new filter for account",
-   "description": "Create new filter for account",
+   "title": "Create new filter for account (mailbox filter)",
+   "description": "Create new filter for account (mailbox filter)",
    "method": "POST",
    "path": "/email/domain/{domain}/account/{accountName}/filter",
    "pathParams": [
@@ -576,8 +576,8 @@
   },
   {
    "name": "delete_account_filter",
-   "title": "Delete an existing filter",
-   "description": "Delete an existing filter",
+   "title": "Delete an existing filter (mailbox filter)",
+   "description": "Delete an existing filter (mailbox filter)",
    "method": "DELETE",
    "path": "/email/domain/{domain}/account/{accountName}/filter/{name}",
    "pathParams": [
@@ -617,8 +617,8 @@
   },
   {
    "name": "get_account_filter",
-   "title": "Get this object properties",
-   "description": "Get this object properties",
+   "title": "Get the details of: mailbox filter",
+   "description": "Get the details of: mailbox filter. Returns action, actionParam, active, domain, name, pop, priority",
    "method": "GET",
    "path": "/email/domain/{domain}/account/{accountName}/filter/{name}",
    "pathParams": [
@@ -654,8 +654,8 @@
   },
   {
    "name": "change_activity_account_filter",
-   "title": "Change filter activity",
-   "description": "Change filter activity",
+   "title": "Change filter activity (mailbox filter)",
+   "description": "Change filter activity (mailbox filter)",
    "method": "POST",
    "path": "/email/domain/{domain}/account/{accountName}/filter/{name}/changeActivity",
    "pathParams": [
@@ -703,8 +703,8 @@
   },
   {
    "name": "change_priority_account_filter",
-   "title": "Change filter priority",
-   "description": "Change filter priority",
+   "title": "Change filter priority (mailbox filter)",
+   "description": "Change filter priority (mailbox filter)",
    "method": "POST",
    "path": "/email/domain/{domain}/account/{accountName}/filter/{name}/changePriority",
    "pathParams": [
@@ -752,8 +752,8 @@
   },
   {
    "name": "list_account_filter_rule",
-   "title": "Get rules",
-   "description": "Get rules",
+   "title": "Get rules (mailbox filter rule)",
+   "description": "Get rules (mailbox filter rule)",
    "method": "GET",
    "path": "/email/domain/{domain}/account/{accountName}/filter/{name}/rule",
    "pathParams": [
@@ -790,8 +790,8 @@
   },
   {
    "name": "create_account_filter_rule",
-   "title": "Create new rule for filter",
-   "description": "Create new rule for filter",
+   "title": "Create new rule for filter (mailbox filter rule)",
+   "description": "Create new rule for filter (mailbox filter rule)",
    "method": "POST",
    "path": "/email/domain/{domain}/account/{accountName}/filter/{name}/rule",
    "pathParams": [
@@ -858,8 +858,8 @@
   },
   {
    "name": "delete_account_filter_rule",
-   "title": "Delete an existing filter",
-   "description": "Delete an existing filter",
+   "title": "Delete a rule of a filter (mailbox filter rule)",
+   "description": "Delete a rule of a filter (mailbox filter rule)",
    "method": "DELETE",
    "path": "/email/domain/{domain}/account/{accountName}/filter/{name}/rule/{id}",
    "pathParams": [
@@ -905,8 +905,8 @@
   },
   {
    "name": "get_account_filter_rule",
-   "title": "Get this object properties",
-   "description": "Get this object properties",
+   "title": "Get the details of: mailbox filter rule",
+   "description": "Get the details of: mailbox filter rule. Returns header, id, operand, value",
    "method": "GET",
    "path": "/email/domain/{domain}/account/{accountName}/filter/{name}/rule/{id}",
    "pathParams": [
@@ -993,8 +993,8 @@
   },
   {
    "name": "get_account_migrate",
-   "title": "Get this object properties (OVHcloud: beta operation)",
-   "description": "Get this object properties (OVHcloud: beta operation)",
+   "title": "Get the details of: mailbox migration (OVHcloud: beta operation)",
+   "description": "Get the details of: mailbox migration (OVHcloud: beta operation). Returns contactAdmin, contactBilling, contactTech, creation, destinationServiceName, expiration, type",
    "method": "GET",
    "path": "/email/domain/{domain}/account/{accountName}/migrate/{destinationServiceName}",
    "pathParams": [
@@ -1076,8 +1076,8 @@
   },
   {
    "name": "get_account_migrate_address",
-   "title": "Get this object properties (OVHcloud: beta operation)",
-   "description": "Get this object properties (OVHcloud: beta operation)",
+   "title": "Get the details of: mailbox migration destination address (OVHcloud: beta…",
+   "description": "Get the details of: mailbox migration destination address (OVHcloud: beta operation). Returns destinationEmailAddress, quota",
    "method": "GET",
    "path": "/email/domain/{domain}/account/{accountName}/migrate/{destinationServiceName}/destinationEmailAddress/{destinationEmailAddress}",
    "pathParams": [
@@ -1220,8 +1220,8 @@
   },
   {
    "name": "update_usage_account",
-   "title": "Update usage of account",
-   "description": "Update usage of account",
+   "title": "Update usage of account (mailbox)",
+   "description": "Update usage of account (mailbox)",
    "method": "POST",
    "path": "/email/domain/{domain}/account/{accountName}/updateUsage",
    "pathParams": [
@@ -1254,8 +1254,8 @@
   },
   {
    "name": "get_account_usage",
-   "title": "usage of account",
-   "description": "usage of account",
+   "title": "usage of account (mailbox usage)",
+   "description": "usage of account (mailbox usage)",
    "method": "GET",
    "path": "/email/domain/{domain}/account/{accountName}/usage",
    "pathParams": [
@@ -1377,8 +1377,8 @@
   },
   {
    "name": "get_acl",
-   "title": "Get this object properties",
-   "description": "Get this object properties",
+   "title": "Get the details of: access (ACL)",
+   "description": "Get the details of: access (ACL). Returns accountId",
    "method": "GET",
    "path": "/email/domain/{domain}/acl/{accountId}",
    "pathParams": [
@@ -1678,8 +1678,8 @@
   },
   {
    "name": "get_mailing_list",
-   "title": "Get this object properties",
-   "description": "Get this object properties",
+   "title": "Get the details of: mailing list",
+   "description": "Get the details of: mailing list. Returns id, language, name, nbSubscribers, nbSubscribersUpdateDate, options, ownerEmail, replyTo",
    "method": "GET",
    "path": "/email/domain/{domain}/mailingList/{name}",
    "pathParams": [
@@ -1708,8 +1708,8 @@
   },
   {
    "name": "update_mailing_list",
-   "title": "Alter this object properties",
-   "description": "Alter this object properties",
+   "title": "Change the settings of: mailing list",
+   "description": "Change the settings of: mailing list",
    "method": "PUT",
    "path": "/email/domain/{domain}/mailingList/{name}",
    "pathParams": [
@@ -1949,8 +1949,8 @@
   },
   {
    "name": "get_mailing_list_moderator",
-   "title": "Get this object properties",
-   "description": "Get this object properties",
+   "title": "Get the details of: mailing list moderator",
+   "description": "Get the details of: mailing list moderator. Returns domain, email, mailinglist",
    "method": "GET",
    "path": "/email/domain/{domain}/mailingList/{name}/moderator/{email}",
    "pathParams": [
@@ -2148,8 +2148,8 @@
   },
   {
    "name": "get_mailing_list_subscriber",
-   "title": "Get this object properties",
-   "description": "Get this object properties",
+   "title": "Get the details of: mailing list subscriber",
+   "description": "Get the details of: mailing list subscriber. Returns domain, email, mailinglist",
    "method": "GET",
    "path": "/email/domain/{domain}/mailingList/{name}/subscriber/{email}",
    "pathParams": [
@@ -2355,8 +2355,8 @@
   },
   {
    "name": "get_redirection",
-   "title": "Get this object properties (OVHcloud: alpha operation)",
-   "description": "Get this object properties (OVHcloud: alpha operation)",
+   "title": "Get the details of: redirection (OVHcloud: alpha operation)",
+   "description": "Get the details of: redirection (OVHcloud: alpha operation). Returns from, id, to",
    "method": "GET",
    "path": "/email/domain/{domain}/redirection/{id}",
    "pathParams": [
@@ -2466,8 +2466,8 @@
   },
   {
    "name": "create_responder",
-   "title": "Create new responder in server",
-   "description": "Create new responder in server",
+   "title": "Create new responder in server (automatic reply)",
+   "description": "Create new responder in server (automatic reply)",
    "method": "POST",
    "path": "/email/domain/{domain}/responder",
    "pathParams": [
@@ -2538,8 +2538,8 @@
   },
   {
    "name": "delete_responder",
-   "title": "Delete an existing responder in server",
-   "description": "Delete an existing responder in server",
+   "title": "Delete an existing responder in server (automatic reply)",
+   "description": "Delete an existing responder in server (automatic reply)",
    "method": "DELETE",
    "path": "/email/domain/{domain}/responder/{account}",
    "pathParams": [
@@ -2572,8 +2572,8 @@
   },
   {
    "name": "get_responder",
-   "title": "Get this object properties",
-   "description": "Get this object properties",
+   "title": "Get the details of: automatic reply",
+   "description": "Get the details of: automatic reply. Returns account, content, copy, copyTo, from, to",
    "method": "GET",
    "path": "/email/domain/{domain}/responder/{account}",
    "pathParams": [
@@ -2602,8 +2602,8 @@
   },
   {
    "name": "update_responder",
-   "title": "Alter this object properties",
-   "description": "Alter this object properties",
+   "title": "Change the settings of: automatic reply",
+   "description": "Change the settings of: automatic reply",
    "method": "PUT",
    "path": "/email/domain/{domain}/responder/{account}",
    "pathParams": [
@@ -2736,8 +2736,8 @@
   },
   {
    "name": "get_task_account",
-   "title": "Get this object properties",
-   "description": "Get this object properties",
+   "title": "Get the details of: mailbox task",
+   "description": "Get the details of: mailbox task. Returns action, date, domain, id, name",
    "method": "GET",
    "path": "/email/domain/{domain}/task/account/{id}",
    "pathParams": [
@@ -2798,8 +2798,8 @@
   },
   {
    "name": "get_task_filter",
-   "title": "Get this object properties",
-   "description": "Get this object properties",
+   "title": "Get the details of: filter task",
+   "description": "Get the details of: filter task. Returns account, action, domain, id, timestamp",
    "method": "GET",
    "path": "/email/domain/{domain}/task/filter/{id}",
    "pathParams": [
@@ -2860,8 +2860,8 @@
   },
   {
    "name": "get_task_mailinglist",
-   "title": "Get this object properties",
-   "description": "Get this object properties",
+   "title": "Get the details of: mailing list task",
+   "description": "Get the details of: mailing list task. Returns account, action, date, domain, id, language",
    "method": "GET",
    "path": "/email/domain/{domain}/task/mailinglist/{id}",
    "pathParams": [
@@ -2921,8 +2921,8 @@
   },
   {
    "name": "get_task_redirection",
-   "title": "Get this object properties (OVHcloud: alpha operation)",
-   "description": "Get this object properties (OVHcloud: alpha operation)",
+   "title": "Get the details of: redirection task (OVHcloud: alpha operation)",
+   "description": "Get the details of: redirection task (OVHcloud: alpha operation). Returns account, action, date, domain, id, type",
    "method": "GET",
    "path": "/email/domain/{domain}/task/redirection/{id}",
    "pathParams": [
@@ -2983,8 +2983,8 @@
   },
   {
    "name": "get_task_responder",
-   "title": "Get this object properties",
-   "description": "Get this object properties",
+   "title": "Get the details of: automatic reply task",
+   "description": "Get the details of: automatic reply task. Returns account, action, date, domain, id, type",
    "method": "GET",
    "path": "/email/domain/{domain}/task/responder/{id}",
    "pathParams": [
@@ -3043,8 +3043,8 @@
   },
   {
    "name": "get_delegated_account",
-   "title": "Get this object properties",
-   "description": "Get this object properties",
+   "title": "Get the details of: delegated mailbox",
+   "description": "Get the details of: delegated mailbox. Returns accountName, allowedAccountSize, description, domain, email, isBlocked, size",
    "method": "GET",
    "path": "/email/domain/delegatedAccount/{email}",
    "pathParams": [
@@ -3065,8 +3065,8 @@
   },
   {
    "name": "update_delegated_account",
-   "title": "Alter this object properties",
-   "description": "Alter this object properties",
+   "title": "Change the settings of: delegated mailbox",
+   "description": "Change the settings of: delegated mailbox",
    "method": "PUT",
    "path": "/email/domain/delegatedAccount/{email}",
    "pathParams": [
@@ -3107,8 +3107,8 @@
   },
   {
    "name": "change_password_delegated_account",
-   "title": "Change mailbox password (length : [9;30], no space at begin and end, no accent)",
-   "description": "Change mailbox password (length : [9;30], no space at begin and end, no accent)",
+   "title": "Change mailbox password (length : [9;30], no space at begin and end, no…",
+   "description": "Change mailbox password (length : [9;30], no space at begin and end, no accent) (delegated mailbox)",
    "method": "POST",
    "path": "/email/domain/delegatedAccount/{email}/changePassword",
    "pathParams": [
@@ -3141,8 +3141,8 @@
   },
   {
    "name": "list_delegated_account_filter",
-   "title": "Get filters",
-   "description": "Get filters",
+   "title": "Get filters (delegated mailbox filter)",
+   "description": "Get filters (delegated mailbox filter)",
    "method": "GET",
    "path": "/email/domain/delegatedAccount/{email}/filter",
    "pathParams": [
@@ -3164,8 +3164,8 @@
   },
   {
    "name": "create_delegated_account_filter",
-   "title": "Create new filter for account",
-   "description": "Create new filter for account",
+   "title": "Create new filter for account (delegated mailbox filter)",
+   "description": "Create new filter for account (delegated mailbox filter)",
    "method": "POST",
    "path": "/email/domain/delegatedAccount/{email}/filter",
    "pathParams": [
@@ -3258,8 +3258,8 @@
   },
   {
    "name": "delete_delegated_account_filter",
-   "title": "Delete an existing filter",
-   "description": "Delete an existing filter",
+   "title": "Delete an existing filter (delegated mailbox filter)",
+   "description": "Delete an existing filter (delegated mailbox filter)",
    "method": "DELETE",
    "path": "/email/domain/delegatedAccount/{email}/filter/{name}",
    "pathParams": [
@@ -3291,8 +3291,8 @@
   },
   {
    "name": "get_delegated_account_filter",
-   "title": "Get this object properties",
-   "description": "Get this object properties",
+   "title": "Get the details of: delegated mailbox filter",
+   "description": "Get the details of: delegated mailbox filter. Returns action, actionParam, active, domain, name, pop, priority",
    "method": "GET",
    "path": "/email/domain/delegatedAccount/{email}/filter/{name}",
    "pathParams": [
@@ -3320,8 +3320,8 @@
   },
   {
    "name": "change_activity_delegated_account_filter",
-   "title": "Change filter activity",
-   "description": "Change filter activity",
+   "title": "Change filter activity (delegated mailbox filter)",
+   "description": "Change filter activity (delegated mailbox filter)",
    "method": "POST",
    "path": "/email/domain/delegatedAccount/{email}/filter/{name}/changeActivity",
    "pathParams": [
@@ -3361,8 +3361,8 @@
   },
   {
    "name": "change_priority_delegated_account_filter",
-   "title": "Change filter priority",
-   "description": "Change filter priority",
+   "title": "Change filter priority (delegated mailbox filter)",
+   "description": "Change filter priority (delegated mailbox filter)",
    "method": "POST",
    "path": "/email/domain/delegatedAccount/{email}/filter/{name}/changePriority",
    "pathParams": [
@@ -3402,8 +3402,8 @@
   },
   {
    "name": "list_delegated_account_filter_rule",
-   "title": "Get rules",
-   "description": "Get rules",
+   "title": "Get rules (delegated mailbox filter rule)",
+   "description": "Get rules (delegated mailbox filter rule)",
    "method": "GET",
    "path": "/email/domain/delegatedAccount/{email}/filter/{name}/rule",
    "pathParams": [
@@ -3432,8 +3432,8 @@
   },
   {
    "name": "create_delegated_account_filter_rule",
-   "title": "Create new rule for filter",
-   "description": "Create new rule for filter",
+   "title": "Create new rule for filter (delegated mailbox filter rule)",
+   "description": "Create new rule for filter (delegated mailbox filter rule)",
    "method": "POST",
    "path": "/email/domain/delegatedAccount/{email}/filter/{name}/rule",
    "pathParams": [
@@ -3492,8 +3492,8 @@
   },
   {
    "name": "delete_delegated_account_filter_rule",
-   "title": "Delete an existing filter",
-   "description": "Delete an existing filter",
+   "title": "Delete a rule of a filter (delegated mailbox filter rule)",
+   "description": "Delete a rule of a filter (delegated mailbox filter rule)",
    "method": "DELETE",
    "path": "/email/domain/delegatedAccount/{email}/filter/{name}/rule/{id}",
    "pathParams": [
@@ -3531,8 +3531,8 @@
   },
   {
    "name": "get_delegated_account_filter_rule",
-   "title": "Get this object properties",
-   "description": "Get this object properties",
+   "title": "Get the details of: delegated mailbox filter rule",
+   "description": "Get the details of: delegated mailbox filter rule. Returns header, id, operand, value",
    "method": "GET",
    "path": "/email/domain/delegatedAccount/{email}/filter/{name}/rule/{id}",
    "pathParams": [
@@ -3566,8 +3566,8 @@
   },
   {
    "name": "delete_delegated_account_responder",
-   "title": "Delete an existing responder in server",
-   "description": "Delete an existing responder in server",
+   "title": "Delete an existing responder in server (delegated mailbox automatic reply)",
+   "description": "Delete an existing responder in server (delegated mailbox automatic reply)",
    "method": "DELETE",
    "path": "/email/domain/delegatedAccount/{email}/responder",
    "pathParams": [
@@ -3592,8 +3592,8 @@
   },
   {
    "name": "get_delegated_account_responder",
-   "title": "Get this object properties",
-   "description": "Get this object properties",
+   "title": "Get the details of: delegated mailbox automatic reply",
+   "description": "Get the details of: delegated mailbox automatic reply. Returns account, content, copy, copyTo, from, to",
    "method": "GET",
    "path": "/email/domain/delegatedAccount/{email}/responder",
    "pathParams": [
@@ -3614,8 +3614,8 @@
   },
   {
    "name": "create_delegated_account_responder",
-   "title": "Create new responder in server",
-   "description": "Create new responder in server",
+   "title": "Create new responder in server (delegated mailbox automatic reply)",
+   "description": "Create new responder in server (delegated mailbox automatic reply)",
    "method": "POST",
    "path": "/email/domain/delegatedAccount/{email}/responder",
    "pathParams": [
@@ -3678,8 +3678,8 @@
   },
   {
    "name": "update_delegated_account_responder",
-   "title": "Alter this object properties",
-   "description": "Alter this object properties",
+   "title": "Change the settings of: delegated mailbox automatic reply",
+   "description": "Change the settings of: delegated mailbox automatic reply",
    "method": "PUT",
    "path": "/email/domain/delegatedAccount/{email}/responder",
    "pathParams": [
@@ -3726,8 +3726,8 @@
   },
   {
    "name": "update_usage_delegated_account",
-   "title": "Update usage of account",
-   "description": "Update usage of account",
+   "title": "Update usage of account (delegated mailbox)",
+   "description": "Update usage of account (delegated mailbox)",
    "method": "POST",
    "path": "/email/domain/delegatedAccount/{email}/updateUsage",
    "pathParams": [
@@ -3752,8 +3752,8 @@
   },
   {
    "name": "get_delegated_account_usage",
-   "title": "usage of account",
-   "description": "usage of account",
+   "title": "usage of account (delegated mailbox)",
+   "description": "usage of account (delegated mailbox)",
    "method": "POST",
    "path": "/email/domain/delegatedAccount/{email}/usage",
    "pathParams": [

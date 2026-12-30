@@ -3,8 +3,8 @@
  "tools": [
   {
    "name": "list_sd_wan_group",
-   "title": "Get SD-WAN Group Grid.",
-   "description": "Get SD-WAN Group Grid.. Get all SD-WAN Group. This interface has been deprecated. Please use the following interfaces instead: getGridSdWanGroupBrief The interface requires one of the permissions: SD WAN View Only",
+   "title": "Get SD-WAN Group Grid",
+   "description": "Get SD-WAN Group Grid. Get all SD-WAN Group. Deprecated by TP-Link: prefer list_sd_wan_group_brief.",
    "method": "GET",
    "version": "v1",
    "path": "/sdwan/sdwan-group",
@@ -34,8 +34,8 @@
   },
   {
    "name": "create_sd_wan_group",
-   "title": "Create SD-WAN Group.",
-   "description": "Create SD-WAN Group.. Create SD-WAN Group. The interface requires one of the permissions: SD WAN Modify",
+   "title": "Create SD-WAN Group",
+   "description": "Create SD-WAN Group.",
    "method": "POST",
    "version": "v1",
    "path": "/sdwan/sdwan-group",
@@ -207,8 +207,8 @@
   },
   {
    "name": "list_sd_wan_group_brief",
-   "title": "Get SD-WAN Group Grid brief info.",
-   "description": "Get SD-WAN Group Grid brief info.. Get all SD-WAN Group brief info. The interface requires one of the permissions: SD WAN View Only",
+   "title": "Get SD-WAN Group Grid brief info",
+   "description": "Get SD-WAN Group Grid brief info. Get all SD-WAN Group brief info.",
    "method": "GET",
    "version": "v1",
    "path": "/sdwan/sdwan-group/brief",
@@ -238,8 +238,8 @@
   },
   {
    "name": "list_sd_wan_group_devices",
-   "title": "Get SD-WAN candidate devices.",
-   "description": "Get SD-WAN candidate devices.. Get SD-WAN candidate devices. The interface requires one of the permissions: SD WAN View Only",
+   "title": "Get SD-WAN candidate devices",
+   "description": "Get SD-WAN candidate devices.",
    "method": "POST",
    "version": "v1",
    "path": "/sdwan/sdwan-group/candidate/devices",
@@ -295,7 +295,7 @@
        "type": "object"
       },
       "tunnelLimit": {
-       "description": "The maximum number of VPN tunnels that can be created. Used to filter devices that meet the minimum supported tunnel count. Only those that support a tunnel count greater than the minimum will be…",
+       "description": "The maximum number of VPN tunnels that can be created. Used to filter devices that meet the minimum supported tunnel count. Only those that support a tunnel count greater than the minimum will be listed.",
        "format": "int32",
        "type": "integer"
       }
@@ -316,8 +316,8 @@
   },
   {
    "name": "modify_lan_ip_range",
-   "title": "Modify selected LanNetwork IP.",
-   "description": "Modify selected LanNetwork IP.. Modify selected LanNetwork IP. The interface requires one of the permissions: SD WAN Modify",
+   "title": "Modify selected LanNetwork IP",
+   "description": "Modify selected LanNetwork IP.",
    "method": "PUT",
    "version": "v1",
    "path": "/sdwan/sdwan-group/lan/modify",
@@ -374,8 +374,8 @@
   },
   {
    "name": "get_sd_wan_group_devices",
-   "title": "Get current SD-WAN devices.",
-   "description": "Get current SD-WAN devices.. Get current SD-WAN devices that participate in the networking. The interface requires one of the permissions: SD WAN View Only",
+   "title": "Get current SD-WAN devices",
+   "description": "Get current SD-WAN devices that participate in the networking.",
    "method": "GET",
    "version": "v1",
    "path": "/sdwan/sdwan-group/saved/devices/{groupId}",
@@ -390,8 +390,8 @@
   },
   {
    "name": "delete_sd_wan_group",
-   "title": "Delete SD-WAN Group.",
-   "description": "Delete SD-WAN Group.. Delete SD-WAN Group. The interface requires one of the permissions: SD WAN Modify",
+   "title": "Delete SD-WAN Group",
+   "description": "Delete SD-WAN Group.",
    "method": "DELETE",
    "version": "v1",
    "path": "/sdwan/sdwan-group/{groupId}",
@@ -406,8 +406,8 @@
   },
   {
    "name": "get_current_sd_wan_group",
-   "title": "Get SD-WAN Group.",
-   "description": "Get SD-WAN Group.. Get SD-WAN Group. The interface requires one of the permissions: SD WAN View Only",
+   "title": "Get SD-WAN Group",
+   "description": "Get SD-WAN Group.",
    "method": "GET",
    "version": "v1",
    "path": "/sdwan/sdwan-group/{groupId}",
@@ -422,8 +422,8 @@
   },
   {
    "name": "modify_sd_wan_group",
-   "title": "Modify SD-WAN Group.",
-   "description": "Modify SD-WAN Group.. Modify SD-WAN Group. The interface requires one of the permissions: SD WAN Modify",
+   "title": "Modify SD-WAN Group",
+   "description": "Modify SD-WAN Group.",
    "method": "PUT",
    "version": "v1",
    "path": "/sdwan/sdwan-group/{groupId}",
@@ -598,7 +598,7 @@
   {
    "name": "get_tunnel",
    "title": "Get remote access tunnel",
-   "description": "Get remote access tunnel. Get remote access tunnel The interface requires one of the permissions: Site Tools Manager View Only Site Tools Manager View Only",
+   "description": "Get remote access tunnel.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/remoteAccess/tunnel",
@@ -631,7 +631,7 @@
   {
    "name": "add_tunnel",
    "title": "Create new remote access tunnel",
-   "description": "Create new remote access tunnel. Create new remote access tunnel The interface requires one of the permissions: Site Tools Manager Modify Site Tools Manager Modify",
+   "description": "Create new remote access tunnel.",
    "method": "POST",
    "version": "v1",
    "path": "/sites/{siteId}/remoteAccess/tunnel",
@@ -715,7 +715,7 @@
   {
    "name": "get_single_device_tunnel",
    "title": "Get single device tunnel",
-   "description": "Get single device tunnel. Get single device tunnel The interface requires one of the permissions: Site Tools Manager View Only",
+   "description": "Get single device tunnel.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/remoteAccess/tunnel/deviceTunnel/{localMac}",
@@ -732,7 +732,7 @@
   {
    "name": "get_tunnels_status",
    "title": "Get all remote access tunnel's status",
-   "description": "Get all remote access tunnel's status. Get all remote access tunnel's status The interface requires one of the permissions: Site Tools Manager View Only Site Tools Manager View Only",
+   "description": "Get all remote access tunnel's status.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/remoteAccess/tunnel/status",
@@ -748,7 +748,7 @@
   {
    "name": "delete_tunnel",
    "title": "Delete remote access tunnel information",
-   "description": "Delete remote access tunnel information. Delete new remote access tunnel information The interface requires one of the permissions: Site Tools Manager Modify Site Tools Manager Modify",
+   "description": "Delete remote access tunnel information. Delete new remote access tunnel information.",
    "method": "DELETE",
    "version": "v1",
    "path": "/sites/{siteId}/remoteAccess/tunnel/{tunnelId}",
@@ -765,7 +765,7 @@
   {
    "name": "edit_tunnel",
    "title": "Modify remote access tunnel information",
-   "description": "Modify remote access tunnel information. Modify remote access tunnel information The interface requires one of the permissions: Site Tools Manager Modify Site Tools Manager Modify",
+   "description": "Modify remote access tunnel information.",
    "method": "PATCH",
    "version": "v1",
    "path": "/sites/{siteId}/remoteAccess/tunnel/{tunnelId}",
@@ -847,7 +847,7 @@
   {
    "name": "get_tunnels_eweb_info",
    "title": "Get tunnel eweb info",
-   "description": "Get tunnel eweb info. Get tunnel eweb info The interface requires one of the permissions: Site Tools Manager View Only",
+   "description": "Get tunnel eweb info.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/remoteAccess/tunnel/{tunnelId}/ewebInfo",
@@ -864,7 +864,7 @@
   {
    "name": "get_tunnel_status",
    "title": "Get remote access tunnel's status",
-   "description": "Get remote access tunnel's status. Get remote access tunnel's status The interface requires one of the permissions: Site Tools Manager View Only",
+   "description": "Get remote access tunnel's status.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/remoteAccess/tunnel/{tunnelId}/status",
@@ -881,7 +881,7 @@
   {
    "name": "modify_tunnel",
    "title": "Enable/Disable remote access tunnel",
-   "description": "Enable/Disable remote access tunnel. Enable/Disable remote access tunnel The interface requires one of the permissions: Site Tools Manager Modify Site Tools Manager Modify",
+   "description": "Enable/Disable remote access tunnel.",
    "method": "PATCH",
    "version": "v1",
    "path": "/sites/{siteId}/remoteAccess/tunnel/{tunnelId}/status",
@@ -909,7 +909,7 @@
   {
    "name": "list_remote_site",
    "title": "List Remote Site",
-   "description": "List Remote Site. List Remote Site. The interface requires one of the permissions: Site Settings Manager View Only Network Config Page View Only",
+   "description": "List Remote Site.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/remoteSites",
@@ -925,7 +925,7 @@
   {
    "name": "batch_delete_vpn",
    "title": "Batch delete VPN",
-   "description": "Batch delete VPN. Batch delete VPN. The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify",
+   "description": "Batch delete VPN.",
    "method": "DELETE",
    "version": "v1",
    "path": "/sites/{siteId}/vpn",
@@ -949,7 +949,7 @@
        "type": "string"
       },
       "selectAll": {
-       "description": "Indicates whether to select all VPNs for deletion. The behavior depends on the combination with 'ids': 1: If selectAll is true and ids is not empty: perform a reverse selection (excluding the…",
+       "description": "Indicates whether to select all VPNs for deletion. The behavior depends on the combination with 'ids': 1: If selectAll is true and ids is not empty: perform a reverse selection (excluding the specified IDs). 2: If selectAll is true and ids is empty: select all VPNs. 3: If selectAll is false and ids is not empty: select only the specified VPNs in the ID list.",
        "type": "boolean"
       },
       "usage": {
@@ -969,7 +969,7 @@
   {
    "name": "get_all_vpn_list",
    "title": "Get All VPN list",
-   "description": "Get All VPN list. Get All VPN list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Server summary list and Get client-to-site VPN server detail info;Get VPN Client summary…",
+   "description": "Get All VPN list. Deprecated by TP-Link but still the tool to use here: this bundle has no replacement.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/vpn",
@@ -985,7 +985,7 @@
   {
    "name": "get_ssl_vpn_user_group_brief_list",
    "title": "Get SSL VPN user Group list V2",
-   "description": "Get SSL VPN user Group list V2. Get SSL VPN user Group brief information list. The interface requires one of the permissions: Site Settings Manager View Only Network Config Page View Only",
+   "description": "Get SSL VPN user Group list V2. Get SSL VPN user Group brief information list.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/briefusergroups",
@@ -1001,7 +1001,7 @@
   {
    "name": "get_client_to_site_vpn_client_list",
    "title": "Get client-to-site VPN client list",
-   "description": "Get client-to-site VPN client list. Get client-to-site VPN client list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Client summary list and Get client-to-site VPN client detail info. This…",
+   "description": "Get client-to-site VPN client list. Deprecated by TP-Link but still the tool to use here: this bundle has no replacement.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/client-to-site-vpn-clients",
@@ -1017,7 +1017,7 @@
   {
    "name": "create_client_to_site_vpn_client",
    "title": "Create client-to-site VPN client",
-   "description": "Create client-to-site VPN client. Create client-to-site VPN client. This interface has been deprecated. Please use the following interfaces instead: Create client-to-site VPN client V2. This interface had been deprecated. The…",
+   "description": "Create client-to-site VPN client. Deprecated by TP-Link but still the tool to use here: this bundle has no replacement.",
    "method": "POST",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/client-to-site-vpn-clients",
@@ -1210,7 +1210,7 @@
   {
    "name": "delete_client_to_site_vpn_client",
    "title": "Delete client-to-site VPN client",
-   "description": "Delete client-to-site VPN client. Delete client-to-site VPN client. This interface has been deprecated. Please use the following interfaces instead: Delete VPN V2. This interface had been deprecated. The interface requires one of…",
+   "description": "Delete client-to-site VPN client. Deprecated by TP-Link but still the tool to use here: this bundle has no replacement.",
    "method": "DELETE",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/client-to-site-vpn-clients/{vpnId}",
@@ -1227,7 +1227,7 @@
   {
    "name": "get_vpn_client_to_site_client_info",
    "title": "Get client-to-site VPN client info",
-   "description": "Get client-to-site VPN client info. Get client-to-site VPN client info. This interface has been deprecated. Please use the following interfaces instead: Get VPN Client summary list and Get client-to-site VPN client detail info. This…",
+   "description": "Get client-to-site VPN client info. Deprecated by TP-Link but still the tool to use here: this bundle has no replacement.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/client-to-site-vpn-clients/{vpnId}",
@@ -1244,7 +1244,7 @@
   {
    "name": "modify_client_to_site_vpn_client",
    "title": "Modify client-to-site VPN client",
-   "description": "Modify client-to-site VPN client. Modify client-to-site VPN client. This interface has been deprecated. Please use the following interfaces instead: Modify client-to-site VPN client V2. This interface had been deprecated. The…",
+   "description": "Modify client-to-site VPN client. Deprecated by TP-Link but still the tool to use here: this bundle has no replacement.",
    "method": "PATCH",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/client-to-site-vpn-clients/{vpnId}",
@@ -1438,7 +1438,7 @@
   {
    "name": "get_client_to_site_vpn_server_list",
    "title": "Get client-to-site VPN server list",
-   "description": "Get client-to-site VPN server list. Get client-to-site VPN server list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Server summary list and Get client-to-site VPN server detail info. This…",
+   "description": "Get client-to-site VPN server list. Deprecated by TP-Link but still the tool to use here: this bundle has no replacement.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/client-to-site-vpn-servers",
@@ -1454,7 +1454,7 @@
   {
    "name": "create_client_to_site_vpn_server",
    "title": "Create client-to-site VPN server",
-   "description": "Create client-to-site VPN server. Create client-to-site VPN server. This interface has been deprecated. Please use the following interfaces instead: Create client-to-site VPN server V2. This interface had been deprecated. The…",
+   "description": "Create client-to-site VPN server. Deprecated by TP-Link but still the tool to use here: this bundle has no replacement.",
    "method": "POST",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/client-to-site-vpn-servers",
@@ -1732,7 +1732,7 @@
   {
    "name": "delete_client_to_site_vpn_server",
    "title": "Delete client-to-site VPN server",
-   "description": "Delete client-to-site VPN server. Delete client-to-site VPN server. This interface has been deprecated. Please use the following interfaces instead: Delete VPN V2. This interface had been deprecated. The interface requires one of…",
+   "description": "Delete client-to-site VPN server. Deprecated by TP-Link but still the tool to use here: this bundle has no replacement.",
    "method": "DELETE",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/client-to-site-vpn-servers/{vpnId}",
@@ -1749,7 +1749,7 @@
   {
    "name": "get_client_to_site_vpn_server_info",
    "title": "Get client-to-site VPN server info",
-   "description": "Get client-to-site VPN server info. Get client-to-site VPN server info. This interface has been deprecated. Please use the following interfaces instead: Get VPN Server summary list and Get client-to-site VPN server detail info. This…",
+   "description": "Get client-to-site VPN server info. Deprecated by TP-Link but still the tool to use here: this bundle has no replacement.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/client-to-site-vpn-servers/{vpnId}",
@@ -1766,7 +1766,7 @@
   {
    "name": "modify_client_to_site_vpn_server",
    "title": "Modify client-to-site VPN server",
-   "description": "Modify client-to-site VPN server. Modify client-to-site VPN server. This interface has been deprecated. Please use the following interfaces instead: Modify client-to-site VPN server V2. This interface had been deprecated. The…",
+   "description": "Modify client-to-site VPN server. Deprecated by TP-Link but still the tool to use here: this bundle has no replacement.",
    "method": "PATCH",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/client-to-site-vpn-servers/{vpnId}",
@@ -2045,7 +2045,7 @@
   {
    "name": "get_client_to_site_vpn_server_user_list",
    "title": "Get user list for client-to-site VPN server",
-   "description": "Get user list for client-to-site VPN server. Get user list for client-to-site VPN server. The interface requires one of the permissions: Site Settings Manager View Only Network Config Page View Only",
+   "description": "Get user list for client-to-site VPN server.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/client-to-site-vpn-servers/{vpnId}/users",
@@ -2062,7 +2062,7 @@
   {
    "name": "get_vpn_default_value",
    "title": "Get default value for VPN",
-   "description": "Get default value for VPN. Get default value for VPN. The interface requires one of the permissions: Site Settings Manager View Only Network Config Page View Only",
+   "description": "Get default value for VPN.",
    "method": "POST",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/defaultValue",
@@ -2103,7 +2103,7 @@
   {
    "name": "get_gre_tunnel_config",
    "title": "Get EoGRE tunnel config",
-   "description": "Get EoGRE tunnel config. Get EoGRE tunnel config The interface requires one of the permissions: Site Settings Manager View Only Device Config Page View Only The possible error code for the interface in the returned body is…",
+   "description": "Get EoGRE tunnel config. Omada Pro controllers only.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/gre-tunnel",
@@ -2119,7 +2119,7 @@
   {
    "name": "modify_gre_tunnel_config",
    "title": "Modify EoGRE tunnel config",
-   "description": "Modify EoGRE tunnel config. Modify EoGRE tunnel config The interface requires one of the permissions: Site Settings Manager Modify Device Config Page Modify The possible error code for the interface in the returned body is one…",
+   "description": "Modify EoGRE tunnel config. Omada Pro controllers only.",
    "method": "PUT",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/gre-tunnel",
@@ -2173,7 +2173,7 @@
   {
    "name": "get_vpn_available_ip_pool",
    "title": "Get available IP pools for VPN",
-   "description": "Get available IP pools for VPN. Get available IP pools for VPN. The interface requires one of the permissions: Site Settings Manager View Only Network Config Page View Only",
+   "description": "Get available IP pools for VPN.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/ippool",
@@ -2189,7 +2189,7 @@
   {
    "name": "list_ipsec_failover",
    "title": "Get IPsec failover list",
-   "description": "Get IPsec failover list. Get IPsec failover list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Site to Site summary list and Get site-to-site VPN detail info. This interface had…",
+   "description": "Get IPsec failover list. Deprecated by TP-Link but still the tool to use here: this bundle has no replacement.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/ipsec_failovers",
@@ -2222,7 +2222,7 @@
   {
    "name": "create_ipsec_failover",
    "title": "Create IPsec failover",
-   "description": "Create IPsec failover. Create IPsec failover. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by manual or Modify site-to-site VPN by manual. This interface had…",
+   "description": "Create IPsec failover. Deprecated by TP-Link but still the tool to use here: this bundle has no replacement.",
    "method": "POST",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/ipsec_failovers",
@@ -2279,7 +2279,7 @@
   {
    "name": "delete_ipsec_failover",
    "title": "Delete IPsec failover",
-   "description": "Delete IPsec failover. Delete IPsec failover. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual. This interface had been deprecated. The interface requires…",
+   "description": "Delete IPsec failover. Deprecated by TP-Link but still the tool to use here: this bundle has no replacement.",
    "method": "DELETE",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/ipsec_failovers/{failoverId}",
@@ -2296,7 +2296,7 @@
   {
    "name": "modify_ipsec_failover",
    "title": "Modify IPsec failover",
-   "description": "Modify IPsec failover. Modify IPsec failover. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual. This interface had been deprecated. The interface requires…",
+   "description": "Modify IPsec failover. Deprecated by TP-Link but still the tool to use here: this bundle has no replacement.",
    "method": "PATCH",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/ipsec_failovers/{failoverId}",
@@ -2354,7 +2354,7 @@
   {
    "name": "get_vpn_pre_shared_key",
    "title": "Generate a random pre-shared key for IPSec",
-   "description": "Generate a random pre-shared key for IPSec. Generate a random pre-shared key for IPSec. The interface requires one of the permissions: Site Settings Manager View Only Network Config Page View Only",
+   "description": "Generate a random pre-shared key for IPSec.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/psk",
@@ -2370,7 +2370,7 @@
   {
    "name": "get_site_to_site_vpn_list",
    "title": "Get site-to-site VPN list",
-   "description": "Get site-to-site VPN list. Get site-to-site VPN list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Site to Site summary list and Get site-to-site VPN detail info. This interface had…",
+   "description": "Get site-to-site VPN list. Deprecated by TP-Link but still the tool to use here: this bundle has no replacement.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/site-to-site-vpns",
@@ -2386,7 +2386,7 @@
   {
    "name": "create_site_to_site_vpn",
    "title": "Create site-to-site VPN",
-   "description": "Create site-to-site VPN. Create site-to-site VPN. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by auto or Create site-to-site VPN by manual. This interface had…",
+   "description": "Create site-to-site VPN. Deprecated by TP-Link but still the tool to use here: this bundle has no replacement.",
    "method": "POST",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/site-to-site-vpns",
@@ -2616,7 +2616,7 @@
   {
    "name": "create_s2_sauto_vpn",
    "title": "Create site-to-site VPN by auto",
-   "description": "Create site-to-site VPN by auto. Create site-to-site VPN by auto. The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify The possible error code for the interface in the returned body…",
+   "description": "Create site-to-site VPN by auto.",
    "method": "POST",
    "version": "v2",
    "path": "/sites/{siteId}/vpn/site-to-site-vpns/auto",
@@ -2662,7 +2662,7 @@
   {
    "name": "modify_s2_sauto_vpn",
    "title": "Modify site-to-site VPN by auto",
-   "description": "Modify site-to-site VPN by auto. Modify site-to-site VPN by auto. The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify The possible error code for the interface in the returned body…",
+   "description": "Modify site-to-site VPN by auto.",
    "method": "PATCH",
    "version": "v2",
    "path": "/sites/{siteId}/vpn/site-to-site-vpns/auto/{vpnId}",
@@ -2709,7 +2709,7 @@
   {
    "name": "delete_site_to_site_vpn",
    "title": "Delete site-to-site VPN",
-   "description": "Delete site-to-site VPN. Delete site-to-site VPN. This interface has been deprecated. Please use the following interfaces instead: Delete VPN V2. This interface had been deprecated. The interface requires one of the…",
+   "description": "Delete site-to-site VPN. Deprecated by TP-Link but still the tool to use here: this bundle has no replacement.",
    "method": "DELETE",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/site-to-site-vpns/{vpnId}",
@@ -2726,7 +2726,7 @@
   {
    "name": "get_site_to_site_vpn_info",
    "title": "Get site-to-site VPN info",
-   "description": "Get site-to-site VPN info. Get site-to-site VPN info. This interface has been deprecated. Please use the following interfaces instead: Get VPN Site to Site summary list and Get site-to-site VPN detail info. This interface had…",
+   "description": "Get site-to-site VPN info. Deprecated by TP-Link but still the tool to use here: this bundle has no replacement.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/site-to-site-vpns/{vpnId}",
@@ -2743,7 +2743,7 @@
   {
    "name": "modify_site_to_site_vpn",
    "title": "Modify site-to-site VPN",
-   "description": "Modify site-to-site VPN. Modify site-to-site VPN. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by auto or Modify site-to-site VPN by manual. The interface requires…",
+   "description": "Modify site-to-site VPN. Deprecated by TP-Link but still the tool to use here: this bundle has no replacement.",
    "method": "PATCH",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/site-to-site-vpns/{vpnId}",
@@ -2973,8 +2973,8 @@
   },
   {
    "name": "get_ssl_vpn_resource_group_list",
-   "title": "Get SSL VPN resource group list.",
-   "description": "Get SSL VPN resource group list.. Get SSL VPN resource group list. The interface requires one of the permissions: Site Settings Manager View Only Network Config Page View Only",
+   "title": "Get SSL VPN resource group list",
+   "description": "Get SSL VPN resource group list.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/ssl-vpn-server/briefresourcegroups",
@@ -2990,7 +2990,7 @@
   {
    "name": "get_ssl_vpn_resource_list",
    "title": "Get SSL VPN resource list",
-   "description": "Get SSL VPN resource list. Get SSL VPN resource list. The interface requires one of the permissions: Site Settings Manager View Only Network Config Page View Only",
+   "description": "Get SSL VPN resource list.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/ssl-vpn-server/briefresources",
@@ -3005,8 +3005,8 @@
   },
   {
    "name": "get_ssl_vpn_user_group_list",
-   "title": "Get SSL VPN user Group list.",
-   "description": "Get SSL VPN user Group list.. Get SSL VPN user Group list. This interface has been deprecated. Please use the following interfaces instead: Get SSL VPN user Group list V2. The interface requires one of the permissions: Site…",
+   "title": "Get SSL VPN user Group list",
+   "description": "Get SSL VPN user Group list. Deprecated by TP-Link: prefer get_ssl_vpn_user_group_brief_list.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/ssl-vpn-server/briefusergroups",
@@ -3022,7 +3022,7 @@
   {
    "name": "batch_delete_locked_ssl_vpn_tunnel",
    "title": "Batch delete SSL VPN locked tunnel",
-   "description": "Batch delete SSL VPN locked tunnel. Batch delete SSL VPN locked tunnel. The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify",
+   "description": "Batch delete SSL VPN locked tunnel.",
    "method": "DELETE",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/ssl-vpn-server/locked-tunnels",
@@ -3046,7 +3046,7 @@
        "type": "string"
       },
       "selectAll": {
-       "description": "Indicates whether to select all SSL VPN users for deletion.The behavior depends on the combination with 'ids': - If selectAll is true and ids is not empty: perform a reverse selection (excluding the…",
+       "description": "Indicates whether to select all SSL VPN users for deletion.The behavior depends on the combination with 'ids': - If selectAll is true and ids is not empty: perform a reverse selection (excluding the specified IDs). - If selectAll is true and ids is empty: select all SSL VPN users. - If selectAll is false and ids is not empty: select only the specified SSL VPN users in the ID list.",
        "type": "boolean"
       }
      },
@@ -3060,8 +3060,8 @@
   },
   {
    "name": "get_locked_ssl_vpn_tunnuels",
-   "title": "Get locked SSL VPN tunnel.",
-   "description": "Get locked SSL VPN tunnel.. Get locked SSL VPN tunnel. The interface requires one of the permissions: Site Settings Manager View Only Network Config Page View Only The possible error code for the interface in the returned body…",
+   "title": "Get locked SSL VPN tunnel",
+   "description": "Get locked SSL VPN tunnel.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/ssl-vpn-server/locked-tunnels",
@@ -3094,7 +3094,7 @@
   {
    "name": "create_locked_ssl_vpn_tunnuel",
    "title": "Create locked SSL VPN tunnel",
-   "description": "Create locked SSL VPN tunnel. Create locked SSL VPN tunnel. The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify The possible error code for the interface in the returned body is…",
+   "description": "Create locked SSL VPN tunnel.",
    "method": "POST",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/ssl-vpn-server/locked-tunnels",
@@ -3139,7 +3139,7 @@
   {
    "name": "delete_locked_ssl_vpn_tunnel",
    "title": "Delete SSL VPN locked tunnel",
-   "description": "Delete SSL VPN locked tunnel. Delete SSL VPN locked tunnel. The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify",
+   "description": "Delete SSL VPN locked tunnel.",
    "method": "DELETE",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/ssl-vpn-server/locked-tunnels/{lockTunnelId}",
@@ -3156,7 +3156,7 @@
   {
    "name": "modify_locked_ssl_vpn_tunnuel",
    "title": "Modify locked SSL VPN tunnel",
-   "description": "Modify locked SSL VPN tunnel. Modify locked SSL VPN tunnel. The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify The possible error code for the interface in the returned body is…",
+   "description": "Modify locked SSL VPN tunnel.",
    "method": "PUT",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/ssl-vpn-server/locked-tunnels/{lockTunnelId}",
@@ -3202,7 +3202,7 @@
   {
    "name": "list_locked_ssl_vpn_server_user",
    "title": "Get locked user list for SSL VPN server",
-   "description": "Get locked user list for SSL VPN server. Get locked user list for SSL VPN server. The interface requires one of the permissions: Site Settings Manager View Only Network Config Page View Only The possible error code for the interface in the…",
+   "description": "Get locked user list for SSL VPN server.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/ssl-vpn-server/locked-users",
@@ -3263,7 +3263,7 @@
   {
    "name": "create_locked_ssl_vpn_user",
    "title": "Create SSL VPN locked user",
-   "description": "Create SSL VPN locked user. Create SSL VPN locked user. The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify The possible error code for the interface in the returned body is…",
+   "description": "Create SSL VPN locked user.",
    "method": "POST",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/ssl-vpn-server/locked-users",
@@ -3308,7 +3308,7 @@
   {
    "name": "delete_locked_ssl_vpn_user",
    "title": "Delete SSL VPN locked user",
-   "description": "Delete SSL VPN locked user. Delete SSL VPN locked user. The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify",
+   "description": "Delete SSL VPN locked user.",
    "method": "DELETE",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/ssl-vpn-server/locked-users/{id}",
@@ -3325,7 +3325,7 @@
   {
    "name": "modify_locked_ssl_vpn_user",
    "title": "Modify SSL VPN locked user",
-   "description": "Modify SSL VPN locked user. Modify SSL VPN locked user. The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify The possible error code for the interface in the returned body is…",
+   "description": "Modify SSL VPN locked user.",
    "method": "PUT",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/ssl-vpn-server/locked-users/{id}",
@@ -3371,7 +3371,7 @@
   {
    "name": "get_radius_server_info",
    "title": "Get radius server for SSL VPN server",
-   "description": "Get radius server for SSL VPN server. Get radius server for SSL VPN server. The interface requires one of the permissions: Site Settings Manager View Only Global Other Setting View Only",
+   "description": "Get radius server for SSL VPN server.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/ssl-vpn-server/radius",
@@ -3387,7 +3387,7 @@
   {
    "name": "list_ssl_vpn_server_resource_group",
    "title": "Get resource group list for SSL VPN server",
-   "description": "Get resource group list for SSL VPN server. Get resource group list for SSL VPN server. The interface requires one of the permissions: Site Settings Manager View Only Network Config Page View Only",
+   "description": "Get resource group list for SSL VPN server.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/ssl-vpn-server/resource-groups",
@@ -3420,7 +3420,7 @@
   {
    "name": "create_ssl_vpn_resource_group",
    "title": "Create SSL VPN resource group",
-   "description": "Create SSL VPN resource group. Create SSL VPN tunnel resource group. The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify The possible error code for the interface in the returned…",
+   "description": "Create SSL VPN resource group. Create SSL VPN tunnel resource group.",
    "method": "POST",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/ssl-vpn-server/resource-groups",
@@ -3458,7 +3458,7 @@
   {
    "name": "delete_ssl_vpn_resource_group",
    "title": "Delete SSL VPN resource group",
-   "description": "Delete SSL VPN resource group. Delete SSL VPN tunnel resource group. The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify",
+   "description": "Delete SSL VPN resource group. Delete SSL VPN tunnel resource group.",
    "method": "DELETE",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/ssl-vpn-server/resource-groups/{id}",
@@ -3475,7 +3475,7 @@
   {
    "name": "modify_ssl_vpn_resource_group",
    "title": "Modify SSL VPN resource group",
-   "description": "Modify SSL VPN resource group. Modify SSL VPN tunnel resource group. The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify The possible error code for the interface in the returned…",
+   "description": "Modify SSL VPN resource group. Modify SSL VPN tunnel resource group.",
    "method": "PUT",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/ssl-vpn-server/resource-groups/{id}",
@@ -3488,9 +3488,9 @@
     "schema": {
      "properties": {
       "resourcesList": {
-       "description": "Resources ID list of the SSL VPN resource group. Resource can be created using 'Create SSL VPN resource' interface, and resource ID can be obtained from 'Get resource list for SSL VPN server'…",
+       "description": "Resources ID list of the SSL VPN resource group. Resource can be created using 'Create SSL VPN resource' interface, and resource ID can be obtained from 'Get resource list for SSL VPN server' interface.",
        "items": {
-        "description": "Resources ID list of the SSL VPN resource group. Resource can be created using 'Create SSL VPN resource' interface, and resource ID can be obtained from 'Get resource list for SSL VPN server'…",
+        "description": "Resources ID list of the SSL VPN resource group. Resource can be created using 'Create SSL VPN resource' interface, and resource ID can be obtained from 'Get resource list for SSL VPN server' interface.",
         "type": "string"
        },
        "type": "array"
@@ -3507,7 +3507,7 @@
   {
    "name": "list_ssl_vpn_server_resource",
    "title": "Get resource list for SSL VPN server",
-   "description": "Get resource list for SSL VPN server. Get resource list for SSL VPN server. The interface requires one of the permissions: Site Settings Manager View Only Network Config Page View Only",
+   "description": "Get resource list for SSL VPN server.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/ssl-vpn-server/resources",
@@ -3547,7 +3547,7 @@
   {
    "name": "create_ssl_vpn_resource",
    "title": "Create SSL VPN resource",
-   "description": "Create SSL VPN resource. Create SSL VPN tunnel resource. The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify The possible error code for the interface in the returned body…",
+   "description": "Create SSL VPN resource. Create SSL VPN tunnel resource.",
    "method": "POST",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/ssl-vpn-server/resources",
@@ -3635,7 +3635,7 @@
   {
    "name": "delete_ssl_vpn_resource",
    "title": "Delete SSL VPN resource",
-   "description": "Delete SSL VPN resource. Delete SSL VPN tunnel resource. The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify",
+   "description": "Delete SSL VPN resource. Delete SSL VPN tunnel resource.",
    "method": "DELETE",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/ssl-vpn-server/resources/{id}",
@@ -3652,7 +3652,7 @@
   {
    "name": "modify_ssl_vpn_resource",
    "title": "Modify SSL VPN resource",
-   "description": "Modify SSL VPN resource. Modify SSL VPN tunnel resource. The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify The possible error code for the interface in the returned body…",
+   "description": "Modify SSL VPN resource. Modify SSL VPN tunnel resource.",
    "method": "PUT",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/ssl-vpn-server/resources/{id}",
@@ -3736,7 +3736,7 @@
   {
    "name": "get_ssl_vpn_server_setting",
    "title": "Get SSL VPN server setting",
-   "description": "Get SSL VPN server setting. Get SSL VPN server setting.This interface has been deprecated. Please use the following interfaces instead: Get VPN Server summary list and Get client-to-site VPN server detail info. The interface…",
+   "description": "Get SSL VPN server setting. Deprecated by TP-Link but still the tool to use here: this bundle has no replacement.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/ssl-vpn-server/setting",
@@ -3752,7 +3752,7 @@
   {
    "name": "modify_ssl_vpn_server_setting",
    "title": "Modify SSL VPN server setting",
-   "description": "Modify SSL VPN server setting. Get SSL VPN server setting. This interface has been deprecated. Please use the following interfaces instead: Create client-to-site VPN server V2 or Modify client-to-site VPN server V2. The interface…",
+   "description": "Modify SSL VPN server setting. Deprecated by TP-Link but still the tool to use here: this bundle has no replacement.",
    "method": "PUT",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/ssl-vpn-server/setting",
@@ -3771,7 +3771,7 @@
          "type": "string"
         },
         "defaultGroup": {
-         "description": "Default user group ID for the user on the LDAP server. User group can be created using 'Create SSL VPN user group' interface, and user group ID can be obtained from 'Get user group list for SSL VPN…",
+         "description": "Default user group ID for the user on the LDAP server. User group can be created using 'Create SSL VPN user group' interface, and user group ID can be obtained from 'Get user group list for SSL VPN server' interface.",
          "type": "string"
         }
        },
@@ -3862,7 +3862,7 @@
          "type": "integer"
         },
         "defaultGroup": {
-         "description": "Default user group ID for the user on the radius server. User group can be created using 'Create SSL VPN user group' interface, and user group ID can be obtained from 'Get user group list for SSL…",
+         "description": "Default user group ID for the user on the radius server. User group can be created using 'Create SSL VPN user group' interface, and user group ID can be obtained from 'Get user group list for SSL VPN server' interface.",
          "type": "string"
         },
         "nasIp": {
@@ -3929,7 +3929,7 @@
   {
    "name": "batch_delete_ssl_vpn_user_group",
    "title": "Batch delete SSL VPN user group",
-   "description": "Batch delete SSL VPN user group. Batch delete SSL VPN user group. The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify The possible error code for the interface in the returned body…",
+   "description": "Batch delete SSL VPN user group.",
    "method": "DELETE",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/ssl-vpn-server/user-groups",
@@ -3953,7 +3953,7 @@
        "type": "string"
       },
       "selectAll": {
-       "description": "Indicates whether to select all SSL VPN users for deletion.The behavior depends on the combination with 'ids': - If selectAll is true and ids is not empty: perform a reverse selection (excluding the…",
+       "description": "Indicates whether to select all SSL VPN users for deletion.The behavior depends on the combination with 'ids': - If selectAll is true and ids is not empty: perform a reverse selection (excluding the specified IDs). - If selectAll is true and ids is empty: select all SSL VPN users. - If selectAll is false and ids is not empty: select only the specified SSL VPN users in the ID list.",
        "type": "boolean"
       }
      },
@@ -3968,7 +3968,7 @@
   {
    "name": "list_ssl_vpn_server_user_group",
    "title": "Get user group list for SSL VPN server",
-   "description": "Get user group list for SSL VPN server. Get user group list for SSL VPN server. The interface requires one of the permissions: Site Settings Manager View Only Network Config Page View Only",
+   "description": "Get user group list for SSL VPN server.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/ssl-vpn-server/user-groups",
@@ -4008,7 +4008,7 @@
   {
    "name": "create_ssl_vpn_user_group",
    "title": "Create SSL VPN user group",
-   "description": "Create SSL VPN user group. Create SSL VPN user group. The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify The possible error code for the interface in the returned body is…",
+   "description": "Create SSL VPN user group.",
    "method": "POST",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/ssl-vpn-server/user-groups",
@@ -4032,9 +4032,9 @@
        "type": "string"
       },
       "resourceGroupList": {
-       "description": "Resource group ID list of the SSL VPN user group. Resource group can be created using 'Create SSL VPN resource group' interface, and Resource group ID can be obtained from 'Get resource group list…",
+       "description": "Resource group ID list of the SSL VPN user group. Resource group can be created using 'Create SSL VPN resource group' interface, and Resource group ID can be obtained from 'Get resource group list for SSL VPN server' interface.",
        "items": {
-        "description": "Resource group ID list of the SSL VPN user group. Resource group can be created using 'Create SSL VPN resource group' interface, and Resource group ID can be obtained from 'Get resource group list…",
+        "description": "Resource group ID list of the SSL VPN user group. Resource group can be created using 'Create SSL VPN resource group' interface, and Resource group ID can be obtained from 'Get resource group list for SSL VPN server' interface.",
         "type": "string"
        },
        "type": "array"
@@ -4054,7 +4054,7 @@
   {
    "name": "delete_ssl_vpn_user_group",
    "title": "Delete SSL VPN user group",
-   "description": "Delete SSL VPN user group. Delete SSL VPN user group. The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify The possible error code for the interface in the returned body is…",
+   "description": "Delete SSL VPN user group.",
    "method": "DELETE",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/ssl-vpn-server/user-groups/{id}",
@@ -4071,7 +4071,7 @@
   {
    "name": "modify_ssl_vpn_user_group",
    "title": "Modify SSL VPN user group",
-   "description": "Modify SSL VPN user group. Modify SSL VPN user group. The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify The possible error code for the interface in the returned body is…",
+   "description": "Modify SSL VPN user group.",
    "method": "PUT",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/ssl-vpn-server/user-groups/{id}",
@@ -4092,9 +4092,9 @@
        "type": "string"
       },
       "resourceGroupList": {
-       "description": "Resource group ID list of the SSL VPN user group. Resource group can be created using 'Create SSL VPN resource group' interface, and Resource group ID can be obtained from 'Get resource group list…",
+       "description": "Resource group ID list of the SSL VPN user group. Resource group can be created using 'Create SSL VPN resource group' interface, and Resource group ID can be obtained from 'Get resource group list for SSL VPN server' interface.",
        "items": {
-        "description": "Resource group ID list of the SSL VPN user group. Resource group can be created using 'Create SSL VPN resource group' interface, and Resource group ID can be obtained from 'Get resource group list…",
+        "description": "Resource group ID list of the SSL VPN user group. Resource group can be created using 'Create SSL VPN resource group' interface, and Resource group ID can be obtained from 'Get resource group list for SSL VPN server' interface.",
         "type": "string"
        },
        "type": "array"
@@ -4110,8 +4110,8 @@
   },
   {
    "name": "list_ssl_vpn_user_in_group",
-   "title": "Get SSL VPN user list in group.",
-   "description": "Get SSL VPN user list in group.. Get SSL VPN user list in group. This interface has been deprecated. Please use the following interfaces instead: Get SSL VPN user list in group V2. The interface requires one of the permissions:…",
+   "title": "Get SSL VPN user list in group",
+   "description": "Get SSL VPN user list in group. Deprecated by TP-Link: prefer list_ssl_vpn_user_in_group_v2.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/ssl-vpn-server/usergroups/{userGroupId}/users",
@@ -4145,7 +4145,7 @@
   {
    "name": "list_ssl_vpn_server_user",
    "title": "Get user list for SSL VPN server",
-   "description": "Get user list for SSL VPN server. Get user list for SSL VPN server. This interface has been deprecated. Please use the following interfaces instead: Get VPN user list V2 or Get user list by VPN server ID. The interface requires one…",
+   "description": "Get user list for SSL VPN server. Deprecated by TP-Link but still the tool to use here: this bundle has no replacement.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/ssl-vpn-server/users",
@@ -4178,7 +4178,7 @@
   {
    "name": "create_ssl_vpn_user",
    "title": "Create SSL VPN user",
-   "description": "Create SSL VPN user. Create SSL VPN user. This interface has been deprecated. Please use the following interfaces instead: Create VPN user V3. The interface requires one of the permissions: Site Settings Manager Modify…",
+   "description": "Create SSL VPN user. Deprecated by TP-Link but still the tool to use here: this bundle has no replacement.",
    "method": "POST",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/ssl-vpn-server/users",
@@ -4233,7 +4233,7 @@
   {
    "name": "delete_ssl_vpn_user",
    "title": "Delete SSL VPN user",
-   "description": "Delete SSL VPN user. Delete SSL VPN user. This interface has been deprecated. Please use the following interfaces instead: Delete VPN user. The interface requires one of the permissions: Site Settings Manager Modify…",
+   "description": "Delete SSL VPN user. Deprecated by TP-Link: prefer delete_vpn_user.",
    "method": "DELETE",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/ssl-vpn-server/users/{id}",
@@ -4250,7 +4250,7 @@
   {
    "name": "modify_ssl_vpn_user",
    "title": "Modify SSL VPN user",
-   "description": "Modify SSL VPN user. Modify SSL VPN user. This interface has been deprecated. Please use the following interfaces instead: Modify VPN user V3. The interface requires one of the permissions: Site Settings Manager Modify…",
+   "description": "Modify SSL VPN user. Deprecated by TP-Link but still the tool to use here: this bundle has no replacement.",
    "method": "PUT",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/ssl-vpn-server/users/{id}",
@@ -4301,7 +4301,7 @@
   {
    "name": "disconnect_ssl_vpn_tunnel",
    "title": "Disconnect SSL VPN tunnel",
-   "description": "Disconnect SSL VPN tunnel. Disconnect SSL VPN tunnel by VPN ID. The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify",
+   "description": "Disconnect SSL VPN tunnel by VPN ID.",
    "method": "POST",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/stats/sslvpn/tunnel/{tunnelId}/disconnect",
@@ -4318,7 +4318,7 @@
   {
    "name": "lock_ssl_vpn_tunnel",
    "title": "Lock SSL VPN tunnel",
-   "description": "Lock SSL VPN tunnel. Lock SSL VPN tunnel by VPN ID. The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify",
+   "description": "Lock SSL VPN tunnel by VPN ID.",
    "method": "POST",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/stats/sslvpn/tunnel/{tunnelId}/lock",
@@ -4335,7 +4335,7 @@
   {
    "name": "get_vpn_user_server_list",
    "title": "Get VPN server list for user",
-   "description": "Get VPN server list for user. Get VPN server list for user. The interface requires one of the permissions: Site Settings Manager View Only Network Config Page View Only",
+   "description": "Get VPN server list for user.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/userServers",
@@ -4350,8 +4350,8 @@
   },
   {
    "name": "list_ssl_vpn_user_in_group_v2",
-   "title": "Get SSL VPN user list in group V2.",
-   "description": "Get SSL VPN user list in group V2.. Get SSL VPN user list in group V2. The interface requires one of the permissions: Site Settings Manager View Only Network Config Page View Only",
+   "title": "Get SSL VPN user list in group V2",
+   "description": "Get SSL VPN user list in group V2.",
    "method": "GET",
    "version": "v2",
    "path": "/sites/{siteId}/vpn/usergroups/{userGroupId}/users",
@@ -4399,7 +4399,7 @@
   {
    "name": "get_brief_vpn_user_by_server_id_list",
    "title": "Get brief VPN user list by VPN server ID without page",
-   "description": "Get brief VPN user list by VPN server ID without page. Get brief VPN user list by VPN server ID without page. The interface requires one of the permissions: Site Settings Manager View Only Network Config Page View Only",
+   "description": "Get brief VPN user list by VPN server ID without page.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/userlist/server/{serverId}",
@@ -4416,7 +4416,7 @@
   {
    "name": "get_vpn_user_list",
    "title": "Get VPN user list without page",
-   "description": "Get VPN user list without page. Get VPN user list without page. The interface requires one of the permissions: Site Settings Manager View Only Network Config Page View Only",
+   "description": "Get VPN user list without page.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/userlist/{protocol}",
@@ -4433,7 +4433,7 @@
   {
    "name": "batch_delete_vpn_user",
    "title": "Batch delete VPN user",
-   "description": "Batch delete VPN user. Batch delete VPN user. The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify",
+   "description": "Batch delete VPN user.",
    "method": "DELETE",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/users",
@@ -4462,7 +4462,7 @@
        "type": "string"
       },
       "selectAll": {
-       "description": "Indicates whether to select all VPN users for deletion. The behavior depends on the combination with 'ids': 1: If selectAll is true and ids is not empty: perform a reverse selection (excluding the…",
+       "description": "Indicates whether to select all VPN users for deletion. The behavior depends on the combination with 'ids': 1: If selectAll is true and ids is not empty: perform a reverse selection (excluding the specified IDs). 2: If selectAll is true and ids is empty: select all VPN users. 3: If selectAll is false and ids is not empty: select only the specified VPN users in the ID list.",
        "type": "boolean"
       }
      },
@@ -4477,7 +4477,7 @@
   {
    "name": "list_vpn_user",
    "title": "Get VPN user list",
-   "description": "Get VPN user list. Get VPN user list. This interface has been deprecated. Please use the following interfaces instead: Get VPN user list V2. This interface had been deprecated. The interface requires one of the…",
+   "description": "Get VPN user list. Deprecated by TP-Link but still the tool to use here: this bundle has no replacement.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/users",
@@ -4517,7 +4517,7 @@
   {
    "name": "create_vpn_user",
    "title": "Create VPN user",
-   "description": "Create VPN user. Create VPN user. This interface has been deprecated. Please use the following interface instead: Create VPN user V2. This interface had been deprecated. The interface requires one of the…",
+   "description": "Create VPN user. Deprecated by TP-Link but still the tool to use here: this bundle has no replacement.",
    "method": "POST",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/users",
@@ -4610,7 +4610,7 @@
   {
    "name": "delete_vpn_user",
    "title": "Delete VPN user",
-   "description": "Delete VPN user. Delete VPN user. The interface requires one of the permissions: Site Settings Manager View Only Network Config Page View Only",
+   "description": "Delete VPN user.",
    "method": "DELETE",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/users/{userId}",
@@ -4627,7 +4627,7 @@
   {
    "name": "modify_vpn_user",
    "title": "Modify VPN user",
-   "description": "Modify VPN user. Modify VPN user. This interface has been deprecated. Please use the following interface instead: Modify VPN user V3. This interface had been deprecated. The interface requires one of the…",
+   "description": "Modify VPN user. Deprecated by TP-Link but still the tool to use here: this bundle has no replacement.",
    "method": "PATCH",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/users/{userId}",
@@ -4721,7 +4721,7 @@
   {
    "name": "get_wireguard_key",
    "title": "Get new private key and public key",
-   "description": "Get new private key and public key. Get new private key and public key. The interface requires one of the permissions: Site Settings Manager View Only Network Config Page View Only The possible error code for the interface in the…",
+   "description": "Get new private key and public key.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/wireguard-key",
@@ -4737,7 +4737,7 @@
   {
    "name": "list_peer",
    "title": "Get wireguard peer list",
-   "description": "Get wireguard peer list. Get wireguard peer list. This interface has been deprecated. Please use the following interfaces instead: Get site-to-site VPN detail info. The interface requires one of the permissions: Site…",
+   "description": "Get wireguard peer list. Deprecated by TP-Link but still the tool to use here: this bundle has no replacement.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/wireguard-peers",
@@ -4777,7 +4777,7 @@
   {
    "name": "create_peer",
    "title": "Create new wireguard peer",
-   "description": "Create new wireguard peer. Create new wireguard peer. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by manual or Modify site-to-site VPN by manual. The interface…",
+   "description": "Create new wireguard peer. Deprecated by TP-Link but still the tool to use here: this bundle has no replacement.",
    "method": "POST",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/wireguard-peers",
@@ -4854,7 +4854,7 @@
   {
    "name": "delete_peer",
    "title": "Delete an existing wireguard peer",
-   "description": "Delete an existing wireguard peer. Delete an existing wireguard peer. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual. The interface requires one of the permissions:…",
+   "description": "Delete an existing wireguard peer. Deprecated by TP-Link but still the tool to use here: this bundle has no replacement.",
    "method": "DELETE",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/wireguard-peers/{id}",
@@ -4871,7 +4871,7 @@
   {
    "name": "modify_peer",
    "title": "Modify an existing wireguard peer",
-   "description": "Modify an existing wireguard peer. Modify an existing wireguard peer. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual. The interface requires one of the permissions:…",
+   "description": "Modify an existing wireguard peer. Deprecated by TP-Link but still the tool to use here: this bundle has no replacement.",
    "method": "PUT",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/wireguard-peers/{id}",
@@ -4949,7 +4949,7 @@
   {
    "name": "get_wireguard_summary",
    "title": "Get all wireguard's id and name info",
-   "description": "Get all wireguard's id and name info. Get all wireguard's id and name info. The interface requires one of the permissions: Site Settings Manager View Only Network Config Page View Only",
+   "description": "Get all wireguard's id and name info.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/wireguard-summarys",
@@ -4965,7 +4965,7 @@
   {
    "name": "list_wireguard",
    "title": "Get wireguard list",
-   "description": "Get wireguard list. Get wireguard list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Site to Site summary list and Get site-to-site VPN detail info. The interface requires…",
+   "description": "Get wireguard list. Deprecated by TP-Link but still the tool to use here: this bundle has no replacement.",
    "method": "GET",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/wireguards",
@@ -5005,7 +5005,7 @@
   {
    "name": "create_wireguard",
    "title": "Create new wireguard",
-   "description": "Create new wireguard. Create new wireguard. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by manual. The interface requires one of the permissions: Site Settings…",
+   "description": "Create new wireguard. Deprecated by TP-Link but still the tool to use here: this bundle has no replacement.",
    "method": "POST",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/wireguards",
@@ -5062,7 +5062,7 @@
   {
    "name": "delete_wireguard",
    "title": "Delete an existing wireguard",
-   "description": "Delete an existing wireguard. Delete an existing wireguard. This interface has been deprecated. Please use the following interfaces instead: Delete VPN V2. The interface requires one of the permissions: Site Settings Manager…",
+   "description": "Delete an existing wireguard. Deprecated by TP-Link but still the tool to use here: this bundle has no replacement.",
    "method": "DELETE",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/wireguards/{id}",
@@ -5079,7 +5079,7 @@
   {
    "name": "modify_wireguard",
    "title": "Modify an existing wireguard",
-   "description": "Modify an existing wireguard. Modify an existing wireguard. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual. The interface requires one of the permissions: Site…",
+   "description": "Modify an existing wireguard. Deprecated by TP-Link but still the tool to use here: this bundle has no replacement.",
    "method": "PUT",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/wireguards/{id}",
@@ -5137,7 +5137,7 @@
   {
    "name": "delete_vpn",
    "title": "Delete VPN",
-   "description": "Delete VPN. Delete VPN. This interface has been deprecated. Please use the following interfaces instead: Delete VPN V2. This interface had been deprecated. The interface requires one of the permissions: Site…",
+   "description": "Delete VPN. Deprecated by TP-Link but still the tool to use here: this bundle has no replacement.",
    "method": "DELETE",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/{vpnId}",
@@ -5154,7 +5154,7 @@
   {
    "name": "modify_client_status",
    "title": "Modify VPN status",
-   "description": "Modify VPN status. Modify VPN status. The interface requires one of the permissions: Site Settings Manager Modify Network Config Page Modify The possible error code for the interface in the returned body is one of the…",
+   "description": "Modify VPN status.",
    "method": "PATCH",
    "version": "v1",
    "path": "/sites/{siteId}/vpn/{vpnId}/status",
@@ -5184,7 +5184,7 @@
   {
    "name": "get_vpn_server_user_list_v3",
    "title": "Get user list by VPN server ID",
-   "description": "Get user list by VPN server ID. Get user list by VPN server ID. The interface requires one of the permissions: Site Settings Manager View Only Network Config Page View Only",
+   "description": "Get user list by VPN server ID.",
    "method": "GET",
    "version": "v3",
    "path": "/sites/{siteId}/vpn/{vpnId}/users",

@@ -59,7 +59,15 @@ EXCLUDE = re.compile(
 )
 READ_POST = re.compile(r"^(get|query|obtain|list|search)\b", re.IGNORECASE)
 DESTRUCTIVE = re.compile(r"\b(delete|remove|reset|reboot|forget|unbind|clear|terminate)\b", re.IGNORECASE)
-TEXT_MAX = 200
+# Longer than any text of the specification: a cut text can hide the value or
+# the rule that matters ("selectAll" with ids deletes everything but the ids).
+TEXT_MAX = 700
+# Texts of the specification that describe another operation, or nothing.
+FIXES = {
+    "get_osw_for_given_lan_network_ids": "Get the switches of the given LAN networks",
+    "speed_test": "Start a speed test",
+    "get_dhcp_snoop_impbs": "Get the IP-MAC-port bindings (IMPB) learned by DHCP snooping on a switch",
+}
 
 
 def load_spec() -> dict:
@@ -76,6 +84,69 @@ def short(text: str | None, limit: int = TEXT_MAX) -> str:
     text = re.sub(r"<[^>]+>", " ", str(text or ""))
     text = re.sub(r"\s+", " ", text).strip()
     return text if len(text) <= limit else text[: limit - 1].rsplit(" ", 1)[0] + "…"
+
+
+# What the specification adds to every description: the role needed and the
+# error codes (the controller answers an error in words anyway).
+PERMISSIONS = re.compile(r"(The interface|This interface|This API) requires (one of )?the permissions?\b.*?"
+                         r"(?=The possible error code|$)", re.IGNORECASE)
+ERROR_CODES = re.compile(r"The possible error codes? for the interface\b.*$", re.IGNORECASE)
+DEPRECATED = re.compile(r"This interface ha[sd] been deprecated\.?", re.IGNORECASE)
+REPLACED_BY = re.compile(r"Please use the following interfaces? instead: *(.*?)\.?(?= *(?:This interface ha|$))",
+                         re.IGNORECASE)
+FILLER = re.compile(r" with the given (omadacId(,| and) siteId|Omada ID and Site ID|params|parameters)\b|\(Pagination\)",
+                    re.IGNORECASE)
+PRO_ONLY = re.compile(r"applies to the Omada Pro only", re.IGNORECASE)
+
+
+def same(a: str, b: str) -> bool:
+    return re.sub(r"\W+", "", a).lower() == re.sub(r"\W+", "", b).lower()
+
+
+def describe(summary: str, text: str | None, read: bool = True,
+             fixed: bool = False) -> tuple[str, str | None]:
+    """The description of an operation without the boilerplate of the
+    specification, and what replaces the operation when it is deprecated
+    ("" when the specification does not say; None: not deprecated)."""
+    summary = summary.rstrip(". ")
+    raw = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", str(text or ""))).strip()
+    details = PERMISSIONS.sub("", ERROR_CODES.sub("", raw)).strip()
+    replaced = None
+    if DEPRECATED.search(details):
+        match = REPLACED_BY.search(details)
+        replaced = match.group(1).strip(" .") if match else ""
+        details = DEPRECATED.sub("", REPLACED_BY.sub("", details)).strip()
+    details = re.sub(r" +([.,])", r"\1", FILLER.sub("", details)).strip(" .")
+    # A summary of ours, or the text of the matching read on a change.
+    if fixed or (not read and details.lower().startswith("get ")):
+        details = ""
+    if details.lower().startswith(summary.lower()):  # "Get X. Get X of the site."
+        rest = details[len(summary):]
+        if not rest.strip(" .") or rest.lstrip().startswith("."):
+            details = rest.strip(" .")
+        else:
+            summary, details = details.rstrip(". "), ""
+    if same(details, summary):
+        details = ""
+    out = summary + "."
+    if details:
+        out += " " + details.rstrip(". ") + "."
+    if PRO_ONLY.search(raw):
+        out += " Omada Pro controllers only."
+    return out, replaced
+
+
+def note_deprecated(tools: list[dict], replaced: dict[str, str], operation_ids: dict[str, str]) -> None:
+    """Say which tools are deprecated, and the tool to prefer when the bundle
+    has it. They stay: older controllers only have them, and most of their
+    replacements are newer versions left out by build()."""
+    for tool in tools:
+        if tool["name"] not in replaced:
+            continue
+        wanted = replaced[tool["name"]]
+        found = [t["name"] for t in tools if t["name"] not in replaced and (same(t["title"], wanted) or operation_ids[t["name"]] == wanted)]
+        tool["description"] += (f" Deprecated by TP-Link: prefer {found[0]}." if found else
+                                " Deprecated by TP-Link but still the tool to use here: this bundle has no replacement.")
 
 
 def snake(name: str) -> str:
@@ -131,6 +202,8 @@ def build(family: str, spec: dict) -> list[dict]:
     tags = FAMILIES[family]["tags"]
     extra = FAMILIES[family].get("exclude")
     raw = []
+    replaced: dict[str, str] = {}
+    operation_ids: dict[str, str] = {}
     for path, method, op in operations(spec, tags):
         match = re.match(r"^/openapi/(v\d)/\{omadacId\}(/.*)$", path)
         if not match or EXCLUDE.search(match.group(2)):
@@ -145,13 +218,15 @@ def build(family: str, spec: dict) -> list[dict]:
     for version, rel, method, op in sorted(raw, key=lambda r: (r[1], r[2], r[0])):
         if version != "v1" and (rel, method) in have:
             continue
-        summary = short(op.get("summary") or op.get("operationId") or rel, 120)
+        summary = short(op.get("summary") or op.get("operationId") or rel)
         read = method == "GET" or (method == "POST" and bool(READ_POST.match(summary)))
         name = snake(op.get("operationId") or f"{method}_{rel}")
         name = re.sub(r"_\d+$", "", re.sub(r"^get_grid_", "list_", name))[:56]
         if name in names:
             name = f"{name}_{version}"
         names.add(name)
+        operation_ids[name] = str(op.get("operationId") or "")
+        summary = FIXES.get(name, summary)
         path_params, query = [], {}
         for param in op.get("parameters") or []:
             where, pname = param.get("in"), param.get("name")
@@ -170,17 +245,17 @@ def build(family: str, spec: dict) -> list[dict]:
         if media and media.get("schema"):
             body = {"schema": resolver.resolve(media["schema"]),
                     "required": bool((op.get("requestBody") or {}).get("required"))}
-        description = summary
-        details = short(op.get("description"))
-        if details and details.lower() != summary.lower():
-            description += ". " + details
+        description, replacement = describe(summary, op.get("description"), read, fixed=name in FIXES)
+        if replacement is not None:
+            replaced[name] = replacement
         tools.append({
-            "name": name, "title": summary, "description": description,
+            "name": name, "title": short(summary.rstrip(". "), 80), "description": description,
             "method": method, "version": version, "path": rel,
             "pathParams": path_params, "query": query, "body": body,
             "read": read, "destructive": method == "DELETE" or bool(DESTRUCTIVE.search(summary)),
             "tag": (op.get("tags") or [""])[0],
         })
+    note_deprecated(tools, replaced, operation_ids)
     return tools
 
 

@@ -1083,8 +1083,8 @@
   },
   {
    "name": "get_service_infos",
-   "title": "Get service information",
-   "description": "Get service information",
+   "title": "Get service information (contract and renewal information)",
+   "description": "Get service information (contract and renewal information)",
    "method": "GET",
    "path": "/domain/{serviceName}/serviceInfos",
    "pathParams": [
@@ -1673,8 +1673,8 @@
   },
   {
    "name": "list_zone_dyn_host_record",
-   "title": "List record",
-   "description": "List record",
+   "title": "List record (DNS zone DynHost record)",
+   "description": "List record (DNS zone DynHost record)",
    "method": "GET",
    "path": "/domain/zone/{zoneName}/dynHost/record",
    "pathParams": [
@@ -1782,8 +1782,8 @@
   },
   {
    "name": "get_zone_dyn_host_record",
-   "title": "Get record object properties",
-   "description": "Get record object properties",
+   "title": "Get the details of: DNS zone DynHost record",
+   "description": "Get the details of: DNS zone DynHost record. Returns id, ip, subDomain, ttl, zone",
    "method": "GET",
    "path": "/domain/zone/{zoneName}/dynHost/record/{id}",
    "pathParams": [
@@ -2088,8 +2088,8 @@
   },
   {
    "name": "get_zone_option_service_infos",
-   "title": "Get this object properties (OVHcloud: beta operation)",
-   "description": "Get this object properties (OVHcloud: beta operation)",
+   "title": "Get the details of: DNS zone option contract and renewal information…",
+   "description": "Get the details of: DNS zone option contract and renewal information (OVHcloud: beta operation). Returns canDeleteAtExpiration, contactAdmin, contactBilling, contactTech, creation, domain, engagedUpTo, expiration, possibleRenewPeriod, renew, renewalType, serviceId and 1 more",
    "method": "GET",
    "path": "/domain/zone/{zoneName}/option/{name}/serviceInfos",
    "pathParams": [
@@ -2118,8 +2118,8 @@
   },
   {
    "name": "list_zone_record",
-   "title": "List record",
-   "description": "List record",
+   "title": "List record (DNS zone record)",
+   "description": "List record (DNS zone record)",
    "method": "GET",
    "path": "/domain/zone/{zoneName}/record",
    "pathParams": [
@@ -2283,8 +2283,8 @@
   },
   {
    "name": "get_zone_record",
-   "title": "Get record object properties",
-   "description": "Get record object properties",
+   "title": "Get the details of: DNS zone record",
+   "description": "Get the details of: DNS zone record. Returns fieldType, id, subDomain, target, ttl, zone",
    "method": "GET",
    "path": "/domain/zone/{zoneName}/record/{id}",
    "pathParams": [
@@ -2684,8 +2684,8 @@
   },
   {
    "name": "get_zone_service_infos",
-   "title": "Get service information",
-   "description": "Get service information",
+   "title": "Get service information (DNS zone contract and renewal information)",
+   "description": "Get service information (DNS zone contract and renewal information)",
    "method": "GET",
    "path": "/domain/zone/{zoneName}/serviceInfos",
    "pathParams": [
