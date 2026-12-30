@@ -107,6 +107,8 @@ def test_statuses():
     assert cd.classify(False, '{"a":1}') == cd.OK
     assert cd.classify(False, "[]") == cd.classify(False, '{"totalRows":0,"currentPage":1}') == cd.EMPTY
     assert cd.classify(True, "HTTP 404 Not Found (this controller version may not have this operation)") == cd.ABSENT
+    assert cd.classify(True, "HTTP 405 Method Not Allowed") == cd.ABSENT
+    assert cd.classify(True, "HTTP 400 Bad Request") == cd.classify(True, "HTTP 4050") == cd.ERROR
     assert cd.classify(True, "unexpected error: 'x'") == cd.BUG
     assert cd.classify(True, "Gateway does not exist (-1)") == cd.ERROR
 
