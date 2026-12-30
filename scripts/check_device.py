@@ -268,7 +268,8 @@ def classify(is_error: bool, text: str) -> str:
         return EMPTY if answer in (None, "", [], {}) or (only_page and not any(lists)) else OK
     if text.startswith("unexpected error"):
         return BUG
-    if re.search(r"may not have this operation|HTTP 404|^not found", text):
+    # 405: the path exists on this version, but not to read it.
+    if re.search(r"may not have this operation|HTTP 40[45]\b|^not found", text):
         return ABSENT
     return ERROR
 
