@@ -1,11 +1,10 @@
-# Dependabot: GitHub Actions only. Bundled packages are tracked by packages.yml (weekly PR).
+# Dependabot: GitHub Actions only. Bundled packages are tracked by packages.yml (monthly PR).
 version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
-      day: monday
+      interval: monthly
     target-branch: main
     groups:
       actions:

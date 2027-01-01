@@ -1,6 +1,6 @@
 name: Package versions
 
-# Every Monday, looks for newer stable versions of the pypi and npm packages
+# On the first of each month, looks for newer stable versions of the pypi and npm packages
 # of servers/. When there are some, it pushes them on the branch
 # "update/package-versions" and opens (or refreshes) a pull request to main,
 # then runs the Bundles workflow on that branch so the checks show on the
@@ -11,7 +11,7 @@ name: Package versions
 
 on:
   schedule:
-    - cron: "17 4 * * 1"
+    - cron: "17 4 1 * *"
   workflow_dispatch:
 
 permissions:

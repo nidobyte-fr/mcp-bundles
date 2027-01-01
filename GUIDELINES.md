@@ -153,19 +153,33 @@ author's.
   request it sends, every guardrail refusing what it must refuse.
 - A bundle's version follows semver; every version has its entry in the
   bundle's `catalog.json` changelog, in English and in French.
-- A new bundle starts at `0.1.0`. It goes to `1.0.0` only after real use on
-  a device, not when its tests pass.
+- The third number goes up for a fix or a small addition, the second for an
+  important addition, the first for a change that breaks something. The second
+  and the first need the maintainer's agreement.
+- A new bundle starts at `0.1.0`. It goes to `1.0.0` after real use on a
+  device, with no serious known defect and one week without an incident, not
+  when its tests pass.
 - The number and the stage agree: `experimental` and `beta` stay below
-  `1.0.0`, `stable` starts at `1.0.0` (checked by the tests). Below `1.0.0`, a
-  change that breaks something raises the second number, not the first.
-- A number never goes down: MCP Gateway and the MCP Registry only see a higher
-  version as an update. The return of seven bundles to 0.x on 2027-01-01 was
-  an exception, made while they had a single user.
+  `1.0.0`, `stable` starts at `1.0.0`, and a pre-release (`1.1.0-beta.1`) is
+  `beta` (checked by the tests). Below `1.0.0`, a change that breaks something
+  raises the second number, not the first.
+- A published number never goes down and is never used again: MCP Gateway only
+  sees a higher version as an update, and the MCP Registry refuses a number it
+  already had, even hidden. The return of seven bundles to 0.x on 2027-01-01
+  was an exception, made while they had a single user. Numbers taken in the
+  registry before that date, to skip: `omada` 3.4.0 to 3.4.3, `omada-network`
+  1.2.0 to 1.2.5, `synology` 1.2.0 to 1.2.3, `ovh-*` 1.1.0 to 1.1.4.
 - A risky change (new changes, firmware, a rewrite of the connection) is
   published first as a pre-release (`3.5.0-beta.1`, then `-beta.2`...), and
   as the release (`3.5.0`) once it has run on a real device. MCP Gateway
   orders them right (3.4.0 < 3.5.0-beta.1 < 3.5.0) and offers each one as
-  an update.
+  an update, to everybody: the catalog holds one version per bundle. Before the
+  first pre-release of a stable bundle, give it a catalog entry of its own.
+- Dependencies move once a month, grouped. A flaw of high or critical severity
+  that affects a shipped bundle is fixed at once. Either way, each bundle
+  concerned takes its next third number; a build or test tool changes no number.
+- This repository has no `dev` branch: everything goes to `main` through a pull
+  request, and the catalog is read from there.
 - `python3 scripts/check_device.py <bundle>` calls every read tool on a real
   device, with changes off, and writes a report without any answer of the
   device. Run it before a bundle leaves `experimental`, and after a change of
