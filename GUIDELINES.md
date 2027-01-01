@@ -175,6 +175,9 @@ author's.
   orders them right (3.4.0 < 3.5.0-beta.1 < 3.5.0) and offers each one as
   an update, to everybody: the catalog holds one version per bundle. Before the
   first pre-release of a stable bundle, give it a catalog entry of its own.
+- Dependencies move once a month, grouped. A flaw of high or critical severity
+  that affects a shipped bundle is fixed at once. Either way, each bundle
+  concerned takes its next third number; a build or test tool changes no number.
 - This repository has no `dev` branch: everything goes to `main` through a pull
   request, and the catalog is read from there.
 - `python3 scripts/check_device.py <bundle>` calls every read tool on a real

@@ -105,7 +105,7 @@ headers, with `{variables}` declared next to them. Its `_meta`
 French texts (`summary_fr`, `description_fr`), field labels (`fields`), a
 default server name (`defaultName`), tools hidden by default
 (`deniedTools`) and the ids of the MCP Gateway templates it replaces
-(`replaces`). Package versions are pinned: every Monday the **Package
+(`replaces`). Package versions are pinned: on the first of each month the **Package
 versions** workflow (`scripts/update_packages.py`) looks for newer stable
 versions on PyPI and npm and proposes them in a pull request, with the
 checks run on it. Merge it after reading the release notes. By hand: change
