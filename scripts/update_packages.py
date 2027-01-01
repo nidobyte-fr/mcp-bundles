@@ -6,7 +6,7 @@ their package, then rebuild the catalog.
     python3 scripts/update_packages.py --check      only list what is behind
     python3 scripts/update_packages.py --summary F  also write a Markdown summary to F
 
-Pre-releases are skipped. Used by the weekly workflow, which proposes the
+Pre-releases are skipped. Used by the monthly workflow, which proposes the
 change as a pull request: nothing reaches main without a review.
 """
 
