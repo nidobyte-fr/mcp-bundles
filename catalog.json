@@ -6,7 +6,7 @@
         "name": "fr.nidobyte/freebox",
         "title": "Freebox",
         "description": "Freebox OS: connection, devices, Wi-Fi, guest access, forwarding, calls; writes optional",
-        "version": "1.3.3",
+        "version": "0.3.4",
         "repository": {
           "url": "https://github.com/nidobyte-fr/mcp-bundles",
           "source": "github",
@@ -16,9 +16,9 @@
         "packages": [
           {
             "registryType": "mcpb",
-            "identifier": "https://github.com/nidobyte-fr/mcp-bundles/releases/download/freebox-v1.3.3/freebox-1.3.3.mcpb",
-            "version": "1.3.3",
-            "fileSha256": "480029202d0c2b3a2810ef2dd5f5afba851558f23e6206a8ccfca263625afe2c",
+            "identifier": "https://github.com/nidobyte-fr/mcp-bundles/releases/download/freebox-v0.3.4/freebox-0.3.4.mcpb",
+            "version": "0.3.4",
+            "fileSha256": "53dc9043dba328c3244d2f97375ddc2b480afacf9386d80ed5b687c065b42302",
             "transport": {
               "type": "stdio"
             }
@@ -34,6 +34,18 @@
             "freebox"
           ],
           "changelog": [
+            {
+              "version": "0.3.4",
+              "date": "2027-01-01",
+              "en": [
+                "Renumbered from 1.3.3 to 0.3.4: this bundle is not stable yet, and versions below 1.0.0 now say so. No change to the tools.",
+                "MCP Gateway does not offer a lower number as an update. To keep the settings of a server installed before, open \"Edit the file directly\", set the version in its \"bundle\" to 0.0.1, save, then update it."
+              ],
+              "fr": [
+                "Version renumérotée de 1.3.3 à 0.3.4 : ce bundle n'est pas encore stable, et les versions sous 1.0.0 le disent maintenant. Aucun changement des outils.",
+                "MCP Gateway ne propose pas un numéro plus bas comme mise à jour. Pour garder les réglages d'un serveur déjà installé, ouvrez « Éditer le fichier directement », mettez 0.0.1 comme version dans son « bundle », enregistrez, puis mettez-le à jour."
+              ]
+            },
             {
               "version": "1.3.3",
               "date": "2026-12-25",
@@ -131,7 +143,7 @@
         "name": "fr.nidobyte/omada",
         "title": "TP-Link Omada",
         "description": "TP-Link Omada controller: devices, clients, WAN, Wi-Fi, events; changes optional",
-        "version": "3.4.3",
+        "version": "0.9.0",
         "repository": {
           "url": "https://github.com/nidobyte-fr/mcp-bundles",
           "source": "github",
@@ -141,9 +153,9 @@
         "packages": [
           {
             "registryType": "mcpb",
-            "identifier": "https://github.com/nidobyte-fr/mcp-bundles/releases/download/omada-v3.4.3/omada-3.4.3.mcpb",
-            "version": "3.4.3",
-            "fileSha256": "3031ce0313290dc689dc61e2e4cdfb7854525eba55d094ed1c8da107e900dbaa",
+            "identifier": "https://github.com/nidobyte-fr/mcp-bundles/releases/download/omada-v0.9.0/omada-0.9.0.mcpb",
+            "version": "0.9.0",
+            "fileSha256": "156bc78a07d9b9d1a665c44bcafa91f23490ee29e7f22ca2fcd7a4e18afaddaa",
             "transport": {
               "type": "stdio"
             }
@@ -153,11 +165,23 @@
       "_meta": {
         "fr.nidobyte.mcp-bundles": {
           "summary_fr": "Contrôleur TP-Link Omada : équipements, clients, WAN, Wi-Fi, événements ; modifications en option",
-          "stage": "stable",
+          "stage": "beta",
           "replaces": [
             "omada"
           ],
           "changelog": [
+            {
+              "version": "0.9.0",
+              "date": "2027-01-01",
+              "en": [
+                "Renumbered from 3.4.3 to 0.9.0: this bundle is not stable yet, and versions below 1.0.0 now say so. No change to the tools.",
+                "MCP Gateway does not offer a lower number as an update. To keep the settings of a server installed before, open \"Edit the file directly\", set the version in its \"bundle\" to 0.0.1, save, then update it."
+              ],
+              "fr": [
+                "Version renumérotée de 3.4.3 à 0.9.0 : ce bundle n'est pas encore stable, et les versions sous 1.0.0 le disent maintenant. Aucun changement des outils.",
+                "MCP Gateway ne propose pas un numéro plus bas comme mise à jour. Pour garder les réglages d'un serveur déjà installé, ouvrez « Éditer le fichier directement », mettez 0.0.1 comme version dans son « bundle », enregistrez, puis mettez-le à jour."
+              ]
+            },
             {
               "version": "3.4.3",
               "date": "2026-12-25",
@@ -371,7 +395,7 @@
         "name": "fr.nidobyte/omada-network",
         "title": "TP-Link Omada Network",
         "description": "TP-Link Omada network settings: LAN, VLANs, WAN, routing, NAT, DHCP, DNS; changes optional",
-        "version": "1.2.5",
+        "version": "0.2.6",
         "repository": {
           "url": "https://github.com/nidobyte-fr/mcp-bundles",
           "source": "github",
@@ -381,9 +405,9 @@
         "packages": [
           {
             "registryType": "mcpb",
-            "identifier": "https://github.com/nidobyte-fr/mcp-bundles/releases/download/omada-network-v1.2.5/omada-network-1.2.5.mcpb",
-            "version": "1.2.5",
-            "fileSha256": "f24fa6973dcb8bf179cb8fe4e6d8c4433686de76ccca4b2031c24d5f325cb5cc",
+            "identifier": "https://github.com/nidobyte-fr/mcp-bundles/releases/download/omada-network-v0.2.6/omada-network-0.2.6.mcpb",
+            "version": "0.2.6",
+            "fileSha256": "8557b7782882bfd73e006079d6cc5df569fc7192ffaaaa53ec1ec749777038b1",
             "transport": {
               "type": "stdio"
             }
@@ -395,6 +419,18 @@
           "summary_fr": "Réglages réseau TP-Link Omada : LAN, VLAN, WAN, routage, NAT, DHCP, DNS ; modifications en option",
           "stage": "experimental",
           "changelog": [
+            {
+              "version": "0.2.6",
+              "date": "2027-01-01",
+              "en": [
+                "Renumbered from 1.2.5 to 0.2.6: this bundle is not stable yet, and versions below 1.0.0 now say so. No change to the tools.",
+                "MCP Gateway does not offer a lower number as an update. To keep the settings of a server installed before, open \"Edit the file directly\", set the version in its \"bundle\" to 0.0.1, save, then update it."
+              ],
+              "fr": [
+                "Version renumérotée de 1.2.5 à 0.2.6 : ce bundle n'est pas encore stable, et les versions sous 1.0.0 le disent maintenant. Aucun changement des outils.",
+                "MCP Gateway ne propose pas un numéro plus bas comme mise à jour. Pour garder les réglages d'un serveur déjà installé, ouvrez « Éditer le fichier directement », mettez 0.0.1 comme version dans son « bundle », enregistrez, puis mettez-le à jour."
+              ]
+            },
             {
               "version": "1.2.5",
               "date": "2026-12-30",
@@ -668,7 +704,7 @@
         "name": "fr.nidobyte/ovh-domains",
         "title": "OVHcloud Domains & DNS",
         "description": "OVHcloud domains and DNS zones: records, redirections, name servers, DNSSEC; changes optional",
-        "version": "1.1.4",
+        "version": "0.1.5",
         "repository": {
           "url": "https://github.com/nidobyte-fr/mcp-bundles",
           "source": "github",
@@ -678,9 +714,9 @@
         "packages": [
           {
             "registryType": "mcpb",
-            "identifier": "https://github.com/nidobyte-fr/mcp-bundles/releases/download/ovh-domains-v1.1.4/ovh-domains-1.1.4.mcpb",
-            "version": "1.1.4",
-            "fileSha256": "c22818d188e35daf51a42d08068136852e398603c97e188030fea1f79ea889d9",
+            "identifier": "https://github.com/nidobyte-fr/mcp-bundles/releases/download/ovh-domains-v0.1.5/ovh-domains-0.1.5.mcpb",
+            "version": "0.1.5",
+            "fileSha256": "f8fa45a8a27c3f370f44115e18362fcc325c102bc1d0852da2048b2c18f9962c",
             "transport": {
               "type": "stdio"
             }
@@ -692,6 +728,18 @@
           "summary_fr": "Domaines et zones DNS OVHcloud : enregistrements, redirections, serveurs DNS, DNSSEC ; modifications en option",
           "stage": "experimental",
           "changelog": [
+            {
+              "version": "0.1.5",
+              "date": "2027-01-01",
+              "en": [
+                "Renumbered from 1.1.4 to 0.1.5: this bundle is not stable yet, and versions below 1.0.0 now say so. No change to the tools.",
+                "MCP Gateway does not offer a lower number as an update. To keep the settings of a server installed before, open \"Edit the file directly\", set the version in its \"bundle\" to 0.0.1, save, then update it."
+              ],
+              "fr": [
+                "Version renumérotée de 1.1.4 à 0.1.5 : ce bundle n'est pas encore stable, et les versions sous 1.0.0 le disent maintenant. Aucun changement des outils.",
+                "MCP Gateway ne propose pas un numéro plus bas comme mise à jour. Pour garder les réglages d'un serveur déjà installé, ouvrez « Éditer le fichier directement », mettez 0.0.1 comme version dans son « bundle », enregistrez, puis mettez-le à jour."
+              ]
+            },
             {
               "version": "1.1.4",
               "date": "2026-12-30",
@@ -769,7 +817,7 @@
         "name": "fr.nidobyte/ovh-email",
         "title": "OVHcloud Email (MX Plan)",
         "description": "OVHcloud e-mail (MX Plan): mailboxes, redirections, replies, filters, lists; changes optional",
-        "version": "1.1.4",
+        "version": "0.1.5",
         "repository": {
           "url": "https://github.com/nidobyte-fr/mcp-bundles",
           "source": "github",
@@ -779,9 +827,9 @@
         "packages": [
           {
             "registryType": "mcpb",
-            "identifier": "https://github.com/nidobyte-fr/mcp-bundles/releases/download/ovh-email-v1.1.4/ovh-email-1.1.4.mcpb",
-            "version": "1.1.4",
-            "fileSha256": "7216de4c0d2d8e4d52c507cf0f34dfce5c25eb4c4c6f21e4052a7f31316a67ac",
+            "identifier": "https://github.com/nidobyte-fr/mcp-bundles/releases/download/ovh-email-v0.1.5/ovh-email-0.1.5.mcpb",
+            "version": "0.1.5",
+            "fileSha256": "83a6289864935239394da7b3cc2d2d45000aa590ab0226fe26b5776f1b7834f7",
             "transport": {
               "type": "stdio"
             }
@@ -793,6 +841,18 @@
           "summary_fr": "E-mails OVHcloud (MX Plan) : comptes, redirections, répondeurs, filtres, listes ; modifications en option",
           "stage": "experimental",
           "changelog": [
+            {
+              "version": "0.1.5",
+              "date": "2027-01-01",
+              "en": [
+                "Renumbered from 1.1.4 to 0.1.5: this bundle is not stable yet, and versions below 1.0.0 now say so. No change to the tools.",
+                "MCP Gateway does not offer a lower number as an update. To keep the settings of a server installed before, open \"Edit the file directly\", set the version in its \"bundle\" to 0.0.1, save, then update it."
+              ],
+              "fr": [
+                "Version renumérotée de 1.1.4 à 0.1.5 : ce bundle n'est pas encore stable, et les versions sous 1.0.0 le disent maintenant. Aucun changement des outils.",
+                "MCP Gateway ne propose pas un numéro plus bas comme mise à jour. Pour garder les réglages d'un serveur déjà installé, ouvrez « Éditer le fichier directement », mettez 0.0.1 comme version dans son « bundle », enregistrez, puis mettez-le à jour."
+              ]
+            },
             {
               "version": "1.1.4",
               "date": "2026-12-30",
@@ -870,7 +930,7 @@
         "name": "fr.nidobyte/ovh-web-hosting",
         "title": "OVHcloud Web Hosting",
         "description": "OVHcloud web hosting: domains, SSL, PHP, databases, FTP/SSH users, cron, logs; changes optional",
-        "version": "1.1.4",
+        "version": "0.1.5",
         "repository": {
           "url": "https://github.com/nidobyte-fr/mcp-bundles",
           "source": "github",
@@ -880,9 +940,9 @@
         "packages": [
           {
             "registryType": "mcpb",
-            "identifier": "https://github.com/nidobyte-fr/mcp-bundles/releases/download/ovh-web-hosting-v1.1.4/ovh-web-hosting-1.1.4.mcpb",
-            "version": "1.1.4",
-            "fileSha256": "c116b44b94cee22045b1376b2f7c83d30a59d4fd2e43fc7d48efa11de2ff8dcf",
+            "identifier": "https://github.com/nidobyte-fr/mcp-bundles/releases/download/ovh-web-hosting-v0.1.5/ovh-web-hosting-0.1.5.mcpb",
+            "version": "0.1.5",
+            "fileSha256": "1dae97f7274cbd8e5a018c36b6edfa9c43b67379da8884dd1218fe96cb550af4",
             "transport": {
               "type": "stdio"
             }
@@ -894,6 +954,18 @@
           "summary_fr": "Hébergement web OVHcloud : domaines, SSL, PHP, bases, utilisateurs FTP/SSH, cron, logs ; modifications en option",
           "stage": "experimental",
           "changelog": [
+            {
+              "version": "0.1.5",
+              "date": "2027-01-01",
+              "en": [
+                "Renumbered from 1.1.4 to 0.1.5: this bundle is not stable yet, and versions below 1.0.0 now say so. No change to the tools.",
+                "MCP Gateway does not offer a lower number as an update. To keep the settings of a server installed before, open \"Edit the file directly\", set the version in its \"bundle\" to 0.0.1, save, then update it."
+              ],
+              "fr": [
+                "Version renumérotée de 1.1.4 à 0.1.5 : ce bundle n'est pas encore stable, et les versions sous 1.0.0 le disent maintenant. Aucun changement des outils.",
+                "MCP Gateway ne propose pas un numéro plus bas comme mise à jour. Pour garder les réglages d'un serveur déjà installé, ouvrez « Éditer le fichier directement », mettez 0.0.1 comme version dans son « bundle », enregistrez, puis mettez-le à jour."
+              ]
+            },
             {
               "version": "1.1.4",
               "date": "2026-12-30",
@@ -971,7 +1043,7 @@
         "name": "fr.nidobyte/synology",
         "title": "Synology",
         "description": "Synology DSM security: connection and file transfer logs, auto block list",
-        "version": "1.2.3",
+        "version": "0.2.4",
         "repository": {
           "url": "https://github.com/nidobyte-fr/mcp-bundles",
           "source": "github",
@@ -981,9 +1053,9 @@
         "packages": [
           {
             "registryType": "mcpb",
-            "identifier": "https://github.com/nidobyte-fr/mcp-bundles/releases/download/synology-v1.2.3/synology-1.2.3.mcpb",
-            "version": "1.2.3",
-            "fileSha256": "c04cfa43d3bbc80d1a84bacdd75abc2a8f8c5d8264a07a6121b9b05be8664940",
+            "identifier": "https://github.com/nidobyte-fr/mcp-bundles/releases/download/synology-v0.2.4/synology-0.2.4.mcpb",
+            "version": "0.2.4",
+            "fileSha256": "d079c4a3ba2ff4fdaa3ab3c31853d8d95714aae901e1f76fc99df73dbd0aef93",
             "transport": {
               "type": "stdio"
             }
@@ -995,6 +1067,18 @@
           "summary_fr": "Sécurité Synology DSM : journaux de connexion et de transfert de fichiers, liste d'auto-blocage",
           "stage": "experimental",
           "changelog": [
+            {
+              "version": "0.2.4",
+              "date": "2027-01-01",
+              "en": [
+                "Renumbered from 1.2.3 to 0.2.4: this bundle is not stable yet, and versions below 1.0.0 now say so. No change to the tools.",
+                "MCP Gateway does not offer a lower number as an update. To keep the settings of a server installed before, open \"Edit the file directly\", set the version in its \"bundle\" to 0.0.1, save, then update it."
+              ],
+              "fr": [
+                "Version renumérotée de 1.2.3 à 0.2.4 : ce bundle n'est pas encore stable, et les versions sous 1.0.0 le disent maintenant. Aucun changement des outils.",
+                "MCP Gateway ne propose pas un numéro plus bas comme mise à jour. Pour garder les réglages d'un serveur déjà installé, ouvrez « Éditer le fichier directement », mettez 0.0.1 comme version dans son « bundle », enregistrez, puis mettez-le à jour."
+              ]
+            },
             {
               "version": "1.2.3",
               "date": "2026-12-25",

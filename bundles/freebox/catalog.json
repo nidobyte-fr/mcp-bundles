@@ -6,6 +6,18 @@
   ],
   "changelog": [
     {
+      "version": "0.3.4",
+      "date": "2027-01-01",
+      "en": [
+        "Renumbered from 1.3.3 to 0.3.4: this bundle is not stable yet, and versions below 1.0.0 now say so. No change to the tools.",
+        "MCP Gateway does not offer a lower number as an update. To keep the settings of a server installed before, open \"Edit the file directly\", set the version in its \"bundle\" to 0.0.1, save, then update it."
+      ],
+      "fr": [
+        "Version renumérotée de 1.3.3 à 0.3.4 : ce bundle n'est pas encore stable, et les versions sous 1.0.0 le disent maintenant. Aucun changement des outils.",
+        "MCP Gateway ne propose pas un numéro plus bas comme mise à jour. Pour garder les réglages d'un serveur déjà installé, ouvrez « Éditer le fichier directement », mettez 0.0.1 comme version dans son « bundle », enregistrez, puis mettez-le à jour."
+      ]
+    },
+    {
       "version": "1.3.3",
       "date": "2026-12-25",
       "en": [
