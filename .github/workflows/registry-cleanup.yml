@@ -1,0 +1,62 @@
+name: Registry clean-up
+
+# Hides from the official MCP Registry the bundle versions whose file no
+# longer exists (see scripts/registry_cleanup.py). Started by hand. Without
+# "apply", and on pull requests, it only shows what would change.
+
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: "Hide these versions (can be undone)"
+        type: boolean
+        default: false
+  pull_request:
+    paths:
+      - scripts/registry_cleanup.py
+      - .github/workflows/registry-cleanup.yml
+
+permissions:
+  contents: read
+
+jobs:
+  show:
+    name: Show the versions without a file
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 scripts/registry_cleanup.py
+
+  apply:
+    name: Hide them
+    needs: show
+    if: github.event_name == 'workflow_dispatch' && inputs.apply && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: mcp-registry
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.28
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install cosign
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+      - name: Download and verify mcp-publisher
+        run: |
+          set -euo pipefail
+          archive="mcp-publisher_linux_amd64.tar.gz"
+          base_url="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+          curl --fail --location --silent --show-error --output "$archive" "$base_url/$archive"
+          curl --fail --location --silent --show-error --output "$archive.sigstore.json" "$base_url/$archive.sigstore.json"
+          cosign verify-blob \
+            --bundle "$archive.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/${MCP_PUBLISHER_VERSION}" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+            "$archive"
+          tar xzf "$archive" mcp-publisher
+          rm -f "$archive" "$archive.sigstore.json"
+      - name: Hide the versions without a file
+        env:
+          MCP_PRIVATE_KEY: ${{ secrets.MCP_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+          ./mcp-publisher login http --domain nidobyte.fr
+          python3 scripts/registry_cleanup.py --apply
