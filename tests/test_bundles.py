@@ -142,14 +142,14 @@ def test_every_bundle_has_a_changelog(built):
 
 
 def test_stage_matches_the_version(built):
-    """Stable starts at 1.0.0; experimental and beta stay below (GUIDELINES, section 7)."""
+    """Stable starts at 1.0.0, pre-releases excepted; experimental and beta stay below (GUIDELINES, section 7)."""
     _, catalog = built
     for item in catalog["servers"]:
         server, meta = item["server"], item["_meta"]["fr.nidobyte.mcp-bundles"]
         if (server.get("packages") or [{}])[0].get("registryType") != "mcpb":
             continue
         major = int(server["version"].split(".")[0])
-        assert (meta["stage"] == "stable") == (major >= 1), f"{server['name']} {server['version']}: {meta['stage']}"
+        assert (meta["stage"] == "stable") == (major >= 1 and "-" not in server["version"]), f"{server['name']} {server['version']}: {meta['stage']}"
 
 
 def test_registry_entries():
