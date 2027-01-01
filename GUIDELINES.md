@@ -155,6 +155,12 @@ author's.
   bundle's `catalog.json` changelog, in English and in French.
 - A new bundle starts at `0.1.0`. It goes to `1.0.0` only after real use on
   a device, not when its tests pass.
+- The number and the stage agree: `experimental` and `beta` stay below
+  `1.0.0`, `stable` starts at `1.0.0` (checked by the tests). Below `1.0.0`, a
+  change that breaks something raises the second number, not the first.
+- A number never goes down: MCP Gateway and the MCP Registry only see a higher
+  version as an update. The return of seven bundles to 0.x on 2027-01-01 was
+  an exception, made while they had a single user.
 - A risky change (new changes, firmware, a rewrite of the connection) is
   published first as a pre-release (`3.5.0-beta.1`, then `-beta.2`...), and
   as the release (`3.5.0`) once it has run on a real device. MCP Gateway
