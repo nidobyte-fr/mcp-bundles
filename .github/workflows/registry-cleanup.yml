@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       apply:
-        description: "Hide these versions (can be undone)"
+        description: "Hide these versions (cannot be undone)"
         type: boolean
         default: false
   pull_request:

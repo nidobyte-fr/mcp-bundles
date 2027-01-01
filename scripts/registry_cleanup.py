@@ -2,17 +2,19 @@
 """Hide from the MCP Registry the bundle versions whose file no longer exists.
 
 The registry never erases a version, but it can mark it "deleted": it then
-leaves the listings, and can be restored at any time. This applies to versions
-of our bundles that are still active, whose .mcpb answers 404. The version of
-catalog.json is never touched.
+leaves the listings. This applies to versions of our bundles that are still
+active, whose .mcpb answers 404. The version of catalog.json is never touched.
+
+There is no way back: the registry checks the file again before it restores a
+version, and refuses when the file is gone.
 
     python3 scripts/registry_cleanup.py            show what would change (reads only)
     python3 scripts/registry_cleanup.py --apply    hide them, one bundle at a time
 
 With --apply, mcp-publisher must be logged in and given by --publisher. The
 version the registry presents as the latest is hidden last, then the registry
-must present the one of catalog.json. If it does not, the versions of that
-bundle are restored and the run stops: the other bundles stay as they were.
+must present the one of catalog.json. If it does not, the run stops before the
+next bundle.
 """
 
 from __future__ import annotations
@@ -85,29 +87,18 @@ def to_hide(found: list[dict], current: str) -> list[dict]:
     return sorted(dead, key=lambda v: v["latest"])
 
 
-def set_status(publisher: str, name: str, version: str, status: str) -> None:
-    command = [publisher, "status", "--status", status]
-    if status == "deleted":
-        command += ["--message", MESSAGE]
-    subprocess.run([*command, name, version], check=True)
+def set_status(publisher: str, name: str, version: str) -> None:
+    subprocess.run([publisher, "status", "--status", "deleted", "--message", MESSAGE, name, version], check=True)
 
 
-def clean(publisher: str, name: str, current: str, dead: list[dict], wait: float = 5) -> bool:
-    done = []
-    try:
-        for v in dead:
-            set_status(publisher, name, v["version"], "deleted")
-            done.append(v)
-        for _ in range(6):
-            if listed(name) == current:
-                return True
-            time.sleep(wait)
-        print(f"{name}: the registry shows {listed(name)} instead of {current}")
-    except (subprocess.CalledProcessError, SystemExit) as err:
-        print(f"{name}: {err}")
-    for v in reversed(done):
-        set_status(publisher, name, v["version"], v["status"])
-    print(f"{name}: {len(done)} version(s) restored")
+def clean(publisher: str, name: str, current: str, dead: list[dict], wait: float = 10) -> bool:
+    for v in dead:
+        set_status(publisher, name, v["version"])
+    for _ in range(6):
+        if listed(name) == current:
+            return True
+        time.sleep(wait)
+    print(f"{name}: the registry shows {listed(name)} instead of {current}")
     return False
 
 
@@ -125,6 +116,9 @@ def main() -> int:
         dead = to_hide(found, current)
         print(f"{name}: search shows {listed(name)}, catalog has {current}, "
               f"{len(dead)} version(s) without a file: {', '.join(v['version'] for v in dead) or 'none'}")
+        if listed(name) != current:
+            for v in found:
+                print(f"    {v['version']}: {v['status']}{', latest' if v['latest'] else ''}")
         if args.apply and dead and not clean(args.publisher, name, current, dead):
             return 1
     return 0

@@ -1,4 +1,4 @@
-"""The clean-up of the MCP Registry hides dead versions only, and undoes itself."""
+"""The clean-up of the MCP Registry hides dead versions only, and stops when something is off."""
 
 import sys
 from pathlib import Path
@@ -19,11 +19,9 @@ class Registry:
         self.promotes = promotes
         self.status = {"1.0.0": "active", "1.1.0": "deprecated", "1.2.0": "active", "0.2.0": "active"}
         self.latest = "1.2.0"
-        self.calls = []
 
-    def set_status(self, _publisher, _name, version, status):
-        self.calls.append((version, status))
-        self.status[version] = status
+    def set_status(self, _publisher, _name, version):
+        self.status[version] = "deleted"
         if self.promotes:
             alive = [v for v, s in self.status.items() if s != "deleted"]
             self.latest = max(alive, default=None)
@@ -55,10 +53,9 @@ def test_dead_versions_are_hidden_latest_last(registry):
 
 
 @pytest.mark.parametrize("registry", [False], indirect=True)
-def test_everything_is_restored_if_the_new_version_does_not_show(registry):
-    before = dict(registry.status)
+def test_run_stops_if_the_new_version_does_not_show(registry):
     assert not rc.clean("x", NAME, "0.2.0", rc.to_hide(registry.versions(), "0.2.0"), wait=0)
-    assert registry.status == before
+    assert registry.status["0.2.0"] == "active"
 
 
 @pytest.mark.parametrize("registry", [True], indirect=True)
