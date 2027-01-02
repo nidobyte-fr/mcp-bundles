@@ -65,6 +65,18 @@ manifest. Other repositories built the same way can be added by URL.
 **With Claude Desktop** or any MCPB host: download the `.mcpb` of the latest
 release of a bundle and open it.
 
+## Skills
+
+A tool says what it does; a skill says in which order to use several of them
+for a job, what to check and what to ask first. [`skills/`](skills) holds one
+folder per bundle that has one, with a `SKILL.md` in the usual format:
+
+- [omada-network](skills/omada-network/SKILL.md): Internet down or slow, a
+  service that cannot be reached from outside, a fixed address for a device.
+
+Add the folder to the skills of your assistant. A skill is not in the `.mcpb`
+and gives no right: what the server refuses stays refused.
+
 ## The catalog
 
 [`catalog.json`](catalog.json) lists the bundles in the shape of the

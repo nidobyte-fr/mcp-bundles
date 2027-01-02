@@ -196,6 +196,12 @@ author's.
   `experimental` (written and tested against fakes), `beta` (in real use,
   changes still moving) or `stable`. MCP Gateway shows it on the card.
 
+A bundle can have a skill, `skills/<bundle>/SKILL.md`: a few jobs users really
+ask for, each with its steps, how to read the answers, and what to ask before a
+change. It never replaces a guardrail: a rule that matters is in the code.
+Every read is tried on a real device; a tool missing on some versions is given
+with what to use instead. `tests/test_skills.py` checks that the tools exist.
+
 ## 8. What goes in `servers/`
 
 This repository holds the code of its bundles, and no third-party code.
