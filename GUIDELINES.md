@@ -167,7 +167,7 @@ author's.
   sees a higher version as an update, and the MCP Registry refuses a number it
   already had, even hidden. The return of seven bundles to 0.x on 2027-01-01
   was an exception, made while they had a single user. Numbers taken in the
-  registry before that date, to skip: `omada` 3.4.0 to 3.4.3, `omada-network`
+  registry before that date, refused by the tests: `omada` 3.4.0 to 3.4.3, `omada-network`
   1.2.0 to 1.2.5, `synology` 1.2.0 to 1.2.3, `ovh-*` 1.1.0 to 1.1.4.
 - A risky change (new changes, firmware, a rewrite of the connection) is
   published first as a pre-release (`3.5.0-beta.1`, then `-beta.2`...), and
