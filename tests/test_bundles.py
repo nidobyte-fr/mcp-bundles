@@ -175,6 +175,31 @@ def test_registry_leaves_out_prereleases(monkeypatch, tmp_path):
     assert before - {e["name"] for e in registry.registry_entries()} == {"fr.nidobyte/omada"}
 
 
+# Numbers the MCP Registry already had before the return to 0.x: hidden there,
+# and refused for good (GUIDELINES, section 7).
+TAKEN = {name: {f"{minor}.{patch}" for patch in range(last + 1)} for name, minor, last in (
+    ("omada", "3.4", 3), ("omada-network", "1.2", 5), ("synology", "1.2", 3),
+    ("ovh-domains", "1.1", 4), ("ovh-email", "1.1", 4), ("ovh-web-hosting", "1.1", 4))}
+
+
+def taken(catalog):
+    found = []
+    for item in catalog["servers"]:
+        name, version = item["server"]["name"].split("/", 1)[1], item["server"]["version"]
+        if version in TAKEN.get(name, ()):
+            found.append(f"{name} {version}")
+    return found
+
+
+def test_no_number_already_taken_in_the_registry(built):
+    _, catalog = built
+    assert sum(len(numbers) for numbers in TAKEN.values()) == 29
+    assert not taken(catalog), "number already taken in the MCP Registry: use the next free one"
+    server = next(i["server"] for i in catalog["servers"] if i["server"]["name"] == "fr.nidobyte/omada-network")
+    assert taken({"servers": [{"server": {**server, "version": "1.2.0"}}]}) == ["omada-network 1.2.0"]
+    assert not taken({"servers": [{"server": {**server, "version": "1.2.6"}}]})
+
+
 def test_versions_only_go_up(built):
     """In a changelog, each version is higher than the one before it, except
     the return to 0.x of 2027-01-01 (GUIDELINES, section 7)."""
