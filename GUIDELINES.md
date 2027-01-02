@@ -178,8 +178,10 @@ author's.
 - Dependencies move once a month, grouped. A flaw of high or critical severity
   that affects a shipped bundle is fixed at once. Either way, each bundle
   concerned takes its next third number; a build or test tool changes no number.
-- This repository has no `dev` branch: everything goes to `main` through a pull
-  request, and the catalog is read from there.
+- Work happens on `dev`, through pull requests. The CI tests it and keeps the
+  built `.mcpb` files, to try them on a device, but publishes nothing. `main`
+  makes versions public, beta or stable: a pull request from `dev` to `main`
+  publishes each new version, and the catalog is read from there.
 - `python3 scripts/check_device.py <bundle>` calls every read tool on a real
   device, with changes off, and writes a report without any answer of the
   device. Run it before a bundle leaves `experimental`, and after a change of
