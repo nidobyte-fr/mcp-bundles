@@ -152,6 +152,45 @@ def test_stage_matches_the_version(built):
         assert (meta["stage"] == "stable") == (major >= 1 and "-" not in server["version"]), f"{server['name']} {server['version']}: {meta['stage']}"
 
 
+def test_registry_holds_only_agreed_bundles():
+    """A number sent to the MCP Registry stays there for good: a bundle enters
+    it on purpose, by being added here (GUIDELINES, section 7)."""
+    import registry
+
+    agreed = {"omada", "omada-network", "omada-security", "omada-vpn", "synology",
+              "ovh-domains", "ovh-email", "ovh-web-hosting"}
+    assert {e["name"].split("/", 1)[1] for e in registry.registry_entries()} <= agreed
+
+
+def test_registry_leaves_out_prereleases(monkeypatch, tmp_path):
+    import registry
+
+    catalog = json.loads((ROOT / "catalog.json").read_text())
+    for item in catalog["servers"]:
+        if item["server"]["name"] == "fr.nidobyte/omada":
+            item["server"]["version"] = "1.1.0-beta.1"
+    (tmp_path / "catalog.json").write_text(json.dumps(catalog))
+    before = {e["name"] for e in registry.registry_entries()}
+    monkeypatch.setattr(registry, "ROOT", tmp_path)
+    assert before - {e["name"] for e in registry.registry_entries()} == {"fr.nidobyte/omada"}
+
+
+def test_versions_only_go_up(built):
+    """In a changelog, each version is higher than the one before it, except
+    the return to 0.x of 2027-01-01 (GUIDELINES, section 7)."""
+    returns = {"omada": "0.9.0", "omada-network": "0.2.6", "synology": "0.2.4", "freebox": "0.3.4",
+               "ovh-domains": "0.1.5", "ovh-email": "0.1.5", "ovh-web-hosting": "0.1.5"}
+    def key(version):
+        number, _, pre = version.partition("-")
+        return [int(n) for n in number.split(".")], not pre, [int(n) for n in re.findall(r"\d+", pre)]
+
+    _, catalog = built
+    for item in catalog["servers"]:
+        versions = [e["version"] for e in item["_meta"]["fr.nidobyte.mcp-bundles"].get("changelog", [])]
+        reset = returns.get(item["server"]["name"].split("/", 1)[1])
+        assert all(key(a) > key(b) or a == reset for a, b in zip(versions, versions[1:])), f"{item['server']['name']}: {versions}"
+
+
 def test_registry_entries():
     """What goes to the official MCP Registry: the bundles only, under
     fr.nidobyte, valid server.json, publisher metadata within its limit."""
@@ -163,7 +202,8 @@ def test_registry_entries():
     catalog = json.loads((ROOT / "catalog.json").read_text())
     bundles = [i for i in catalog["servers"]
                if (i["server"].get("packages") or [{}])[0].get("registryType") == "mcpb"]
-    listed = [i for i in bundles if i["_meta"]["fr.nidobyte.mcp-bundles"].get("registry") is not False]
+    listed = [i for i in bundles if i["_meta"]["fr.nidobyte.mcp-bundles"].get("registry") is not False
+              and "-" not in i["server"]["version"]]
     assert [e["name"] for e in entries] == [i["server"]["name"] for i in listed] and entries
     for server in entries:
         assert server["name"].startswith("fr.nidobyte/")

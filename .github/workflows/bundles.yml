@@ -1,12 +1,13 @@
 name: Bundles
 
-# Tests and checks on every push and pull request. On main, publishes a
+# Tests and checks on every push to dev and main and on every pull request; the
+# built .mcpb files are kept with the run, to try them. Only main publishes: a
 # GitHub release for each bundle version that has none yet, with its .mcpb;
 # the catalog (catalog.json) already points to these release assets.
 
 on:
   push:
-    branches: [main]
+    branches: [main, dev]
   pull_request:
   workflow_dispatch:
 

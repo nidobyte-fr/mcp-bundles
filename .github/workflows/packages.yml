@@ -2,9 +2,9 @@ name: Package versions
 
 # On the first of each month, looks for newer stable versions of the pypi and npm packages
 # of servers/. When there are some, it pushes them on the branch
-# "update/package-versions" and opens (or refreshes) a pull request to main,
+# "update/package-versions" and opens (or refreshes) a pull request to dev,
 # then runs the Bundles workflow on that branch so the checks show on the
-# pull request. Nothing reaches main until the pull request is merged.
+# pull request. Nothing reaches dev until the pull request is merged.
 #
 # Needs "Allow GitHub Actions to create and approve pull requests" in
 # Settings > Actions > General of the repository.
@@ -15,7 +15,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write        # push the update branch (never main)
+  contents: write        # push the update branch (never dev or main)
   pull-requests: write   # open the pull request
   actions: write         # run the Bundles checks on the branch
 
@@ -31,6 +31,8 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: dev
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
@@ -59,9 +61,9 @@ jobs:
           } > /tmp/body.md
           number="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')"
           if [ -n "$number" ]; then
-            gh pr edit "$number" --body-file /tmp/body.md
+            gh pr edit "$number" --base dev --body-file /tmp/body.md
           else
-            gh pr create --base main --head "$BRANCH" --title "Versions des paquets" --body-file /tmp/body.md
+            gh pr create --base dev --head "$BRANCH" --title "Versions des paquets" --body-file /tmp/body.md
           fi
           # Pushes made with this token start no workflow: run the checks.
           gh workflow run bundles.yml --ref "$BRANCH"
