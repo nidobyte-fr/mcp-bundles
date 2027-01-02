@@ -5,6 +5,8 @@ A library of [MCP](https://modelcontextprotocol.io) servers packaged as
 packaging format of the MCP project for local servers: a zip with the server
 code and a `manifest.json` that says how to run it and what to ask the user.
 
+Overview of each bundle, in French and English: [nidobyte.fr](https://nidobyte.fr/projets/mcp-bundles.html).
+
 | Bundle | What it does | Writes |
 |---|---|---|
 | [TP-Link Omada](bundles/omada) | Omada SDN controller through its official Open API: sites, devices, clients, WAN, Wi-Fi networks, events, alerts; clients, devices, switch ports and PoE, SSIDs, LEDs, firmware | optional, off by default |
