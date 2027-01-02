@@ -9,7 +9,9 @@ not published: they belong to their authors.
 For each bundle of the catalog, this writes <out>/<name>.json, the server.json
 to publish, when its version is not in the registry yet. A published version
 never changes, so a version already there (even deprecated or deleted) is
-skipped. A bundle with "registry": false in its catalog.json is left out. The registry keeps only the "_meta" key
+skipped. A bundle with "registry": false in its catalog.json is left out, and
+so is a pre-release (1.1.0-beta.1): the registry would show it as the latest
+version, over the stable one. The registry keeps only the "_meta" key
 io.modelcontextprotocol.registry/publisher-provided (4 KB at most): the
 catalog extras (changelog, labels) stay in catalog.json.
 
@@ -59,6 +61,8 @@ def registry_entries() -> list[dict]:
         meta = (item.get("_meta") or {}).get(META_KEY) or {}
         if meta.get("registry") is False:
             continue  # kept out of the registry for now ("registry": false in its catalog.json)
+        if "-" in server["version"]:
+            continue  # pre-release: GitHub only
         provided = {k: meta[k] for k in ("summary_fr",) if meta.get(k)}
         if provided:
             if len(json.dumps(provided, separators=(",", ":")).encode()) > MAX_PUBLISHER:
