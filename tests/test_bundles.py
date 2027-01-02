@@ -152,16 +152,14 @@ def test_stage_matches_the_version(built):
         assert (meta["stage"] == "stable") == (major >= 1 and "-" not in server["version"]), f"{server['name']} {server['version']}: {meta['stage']}"
 
 
-def test_registry_waits_for_beta(built):
-    """A new bundle enters the MCP Registry once it is beta (GUIDELINES, section 7)."""
-    already_listed = {"omada-network", "omada-security", "omada-vpn", "synology",
-                      "ovh-domains", "ovh-email", "ovh-web-hosting"}
-    _, catalog = built
-    for item in catalog["servers"]:
-        server, meta = item["server"], item["_meta"]["fr.nidobyte.mcp-bundles"]
-        name = server["name"].split("/", 1)[1]
-        if meta.get("stage") == "experimental" and name not in already_listed and server["name"].startswith("fr.nidobyte/"):
-            assert meta.get("registry") is False, f"{name} is experimental: \"registry\": false"
+def test_registry_holds_only_agreed_bundles():
+    """A number sent to the MCP Registry stays there for good: a bundle enters
+    it on purpose, by being added here (GUIDELINES, section 7)."""
+    import registry
+
+    agreed = {"omada", "omada-network", "omada-security", "omada-vpn", "synology",
+              "ovh-domains", "ovh-email", "ovh-web-hosting"}
+    assert {e["name"].split("/", 1)[1] for e in registry.registry_entries()} <= agreed
 
 
 def test_registry_leaves_out_prereleases(monkeypatch, tmp_path):
