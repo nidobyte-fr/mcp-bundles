@@ -1162,7 +1162,7 @@
         "name": "io.github.nidobyte-fr/everything",
         "title": "Everything (test)",
         "description": "Reference test server with sample tools, prompts and resources",
-        "version": "2.5.0",
+        "version": "2.5.1",
         "repository": {
           "url": "https://github.com/nidobyte-fr/mcp-bundles",
           "source": "github",
@@ -1173,7 +1173,7 @@
           {
             "registryType": "npm",
             "identifier": "@modelcontextprotocol/server-everything",
-            "version": "2.5.0",
+            "version": "2.5.1",
             "runtimeHint": "npx",
             "transport": {
               "type": "stdio"
@@ -1200,7 +1200,7 @@
         "name": "io.github.nidobyte-fr/fetch",
         "title": "Fetch",
         "description": "Reference server: fetches a web page and turns it into Markdown",
-        "version": "2026.12.18",
+        "version": "2026.12.25",
         "repository": {
           "url": "https://github.com/nidobyte-fr/mcp-bundles",
           "source": "github",
@@ -1211,7 +1211,7 @@
           {
             "registryType": "pypi",
             "identifier": "mcp-server-fetch",
-            "version": "2026.12.18",
+            "version": "2026.12.25",
             "runtimeHint": "uvx",
             "transport": {
               "type": "stdio"
@@ -1238,7 +1238,7 @@
         "name": "io.github.nidobyte-fr/filesystem",
         "title": "Filesystem",
         "description": "Reference server: read and write files in one folder",
-        "version": "2.5.0",
+        "version": "2.6.0",
         "repository": {
           "url": "https://github.com/nidobyte-fr/mcp-bundles",
           "source": "github",
@@ -1249,7 +1249,7 @@
           {
             "registryType": "npm",
             "identifier": "@modelcontextprotocol/server-filesystem",
-            "version": "2.5.0",
+            "version": "2.6.0",
             "runtimeHint": "npx",
             "transport": {
               "type": "stdio"
@@ -1482,7 +1482,7 @@
         "name": "io.github.nidobyte-fr/time",
         "title": "Time",
         "description": "Reference server: current time and time zone conversions",
-        "version": "2026.12.18",
+        "version": "2026.12.25",
         "repository": {
           "url": "https://github.com/nidobyte-fr/mcp-bundles",
           "source": "github",
@@ -1493,7 +1493,7 @@
           {
             "registryType": "pypi",
             "identifier": "mcp-server-time",
-            "version": "2026.12.18",
+            "version": "2026.12.25",
             "runtimeHint": "uvx",
             "transport": {
               "type": "stdio"
