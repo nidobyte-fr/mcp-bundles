@@ -178,9 +178,12 @@ shared/tls.py                HTTPS: certificate checked by default, or pinned by
 3. `python3 -m pytest -q tests` (needs `pytest` and `jsonschema`): server
    tests against fake devices, and each built bundle started from its
    archive.
-4. Commit and push to `main`. The CI checks again, validates the manifests
-   with the official `mcpb` tool and publishes a release `<name>-v<version>`
-   for every new version, then publishes that version in the MCP Registry.
+4. Open a pull request to `dev`. The CI checks again, validates the manifests
+   with the official `mcpb` tool and keeps the built `.mcpb` files with the
+   run (**Artifacts**), to try them. Nothing is published yet.
+5. A pull request from `dev` to `main` makes it public: the CI publishes a
+   release `<name>-v<version>` for every new version, then publishes that
+   version in the MCP Registry.
    A published version never changes: if its sources change without a new
    version, the CI fails.
 

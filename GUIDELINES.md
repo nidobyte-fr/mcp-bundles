@@ -175,11 +175,17 @@ author's.
   orders them right (3.4.0 < 3.5.0-beta.1 < 3.5.0) and offers each one as
   an update, to everybody: the catalog holds one version per bundle. Before the
   first pre-release of a stable bundle, give it a catalog entry of its own.
+- The MCP Registry holds one entry per bundle, and never forgets a number. Do
+  not rush a bundle there: a new one starts with `"registry": false` in its
+  `catalog.json`, and enters with the maintainer's agreement, once its number is
+  checked (not too high for its state). A pre-release never goes there.
 - Dependencies move once a month, grouped. A flaw of high or critical severity
   that affects a shipped bundle is fixed at once. Either way, each bundle
   concerned takes its next third number; a build or test tool changes no number.
-- This repository has no `dev` branch: everything goes to `main` through a pull
-  request, and the catalog is read from there.
+- Work happens on `dev`, through pull requests. The CI tests it and keeps the
+  built `.mcpb` files, to try them on a device, but publishes nothing. `main`
+  makes versions public, beta or stable: a pull request from `dev` to `main`
+  publishes each new version, and the catalog is read from there.
 - `python3 scripts/check_device.py <bundle>` calls every read tool on a real
   device, with changes off, and writes a report without any answer of the
   device. Run it before a bundle leaves `experimental`, and after a change of
